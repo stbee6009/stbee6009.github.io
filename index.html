@@ -604,6 +604,25 @@
     .faq{grid-template-columns:1fr 1fr;gap:16px}
     section{padding-top:72px}
   }
+  /* 최신 유튜브 쇼츠 */
+  .shorts-latest{margin:26px 0 0;padding-top:22px;border-top:1px solid var(--line);min-width:0}
+  .shorts-lead{margin:0 0 12px;font-family:"Hahmlet",serif;font-size:.95rem;color:var(--ink-soft)}
+  .shorts-lead b{display:inline-block;font-family:"Hahmlet",serif;font-weight:700;font-size:.76rem;letter-spacing:.08em;color:#FBF9F2;background:var(--hong);border-radius:2px;padding:3px 8px;margin-right:6px;vertical-align:1px}
+  .shorts-lead a{color:var(--cheong);font-weight:600;text-decoration:none}
+  .shorts-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:0;padding:0;list-style:none}
+  .shorts-grid a{
+    display:flex;flex-direction:column;gap:4px;height:100%;min-width:0;
+    text-decoration:none;background:var(--card);border:1px solid var(--line);
+    border-left:4px solid var(--hong);border-radius:6px;padding:15px 17px;
+  }
+  .shorts-grid .k{font-family:"Hahmlet",serif;font-size:.72rem;letter-spacing:.1em;color:var(--hong)}
+  .shorts-grid strong{font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:1.06rem;line-height:1.45;color:var(--ink)}
+  .shorts-grid .d{font-size:.86rem;color:var(--ink-soft);line-height:1.62}
+  .shorts-grid em{font-style:normal;font-family:"Hahmlet",serif;font-size:.78rem;color:var(--cheong);margin-top:4px}
+  .shorts-grid em::after{content:" ↗"}
+  @media (min-width:760px){
+    .shorts-grid{grid-template-columns:repeat(2,1fr)}
+  }
   /* 작물별 사용 가이드 */
   .crop-lead{
     margin:26px 0 0;padding-top:22px;border-top:1px solid var(--line);
@@ -825,8 +844,32 @@
       </div>
 
       <div class="news-grid" id="newsGrid">
+        <a class="news-card" data-kind="youtube" href="https://www.youtube.com/shorts/9gbwA1YuCzU">
+          <div class="news-meta"><span class="badge youtube">유튜브</span><span>12/16 쇼츠</span></div>
+          <h3>꿀벌·뒤영벌 같이 써도 되나요? — 페로몬이 달라 서로 공격하지 않습니다</h3>
+          <span class="open">영상 보기</span>
+        </a>
+
+        <a class="news-card" data-kind="youtube" href="https://youtube.com/shorts/bPaqnNd5Bq0">
+          <div class="news-meta"><span class="badge youtube">유튜브</span><span>12/16 쇼츠</span></div>
+          <h3>성주 참외 수정벌 — 4월엔 바깥 그늘로 (200평 1통·120~150마리)</h3>
+          <span class="open">영상 보기</span>
+        </a>
+
+        <a class="news-card" data-kind="youtube" href="https://youtube.com/shorts/GJLxSbb2x28">
+          <div class="news-meta"><span class="badge youtube">유튜브</span><span>12/16 쇼츠</span></div>
+          <h3>겨울 딸기 수정벌 — 1~2월 격일 문 여닫기, 활동벌 10마리 이하</h3>
+          <span class="open">영상 보기</span>
+        </a>
+
+        <a class="news-card" data-kind="youtube" href="https://youtube.com/shorts/xY1EkfRIii4">
+          <div class="news-meta"><span class="badge youtube">유튜브</span><span>12/16 쇼츠</span></div>
+          <h3>토마토 수정벌 — 수정흔 70~80% 보이면 교체 신호</h3>
+          <span class="open">영상 보기</span>
+        </a>
+
         <a class="news-card jump" data-kind="youtube" href="#field">
-          <div class="news-meta"><span class="badge youtube">유튜브</span><span>12/16 쇼츠 4편</span></div>
+          <div class="news-meta"><span class="badge youtube">유튜브</span><span>실전 가이드 4편</span></div>
           <h3>농가 실전 정보 4편 — 출입문·야간 조명·도착 확인·하우스 배치</h3>
           <span class="open">실전 가이드에서 보기</span>
         </a>
@@ -1022,6 +1065,44 @@
           </div>
         </li>
       </ul>
+
+      <div class="shorts-latest">
+        <p class="shorts-lead"><b>12/16 새 쇼츠 4편</b> 유튜브 <a href="https://www.youtube.com/@kny6009">@kny6009</a>에 새로 올라온 현장 팁</p>
+        <ul class="shorts-grid">
+          <li>
+            <a href="https://www.youtube.com/shorts/9gbwA1YuCzU">
+              <span class="k">꿀벌·뒤영벌 합사</span>
+              <strong>꿀벌·뒤영벌 같이 써도 되나요?</strong>
+              <span class="d">페로몬이 달라 서로 공격하지 않습니다. 겨울 저온기 꿀벌 활동이 줄면 뒤영벌이 수분 빈틈을 채워 줍니다. 벌통 입구는 마주 보지 않게 배치합니다.</span>
+              <em>유튜브 쇼츠 보기</em>
+            </a>
+          </li>
+          <li>
+            <a href="https://youtube.com/shorts/bPaqnNd5Bq0">
+              <span class="k">성주 참외</span>
+              <strong>성주 참외 수정벌 — 4월엔 바깥 그늘로</strong>
+              <span class="d">200평당 1통(120~150마리), 약 45일 교체. 4월 한낮 35℃를 넘으면 하우스 바깥 그늘로 옮깁니다. 생산량이 약 2배 높아집니다.</span>
+              <em>유튜브 쇼츠 보기</em>
+            </a>
+          </li>
+          <li>
+            <a href="https://youtube.com/shorts/GJLxSbb2x28">
+              <span class="k">겨울 딸기</span>
+              <strong>겨울 딸기 수정벌 — 1~2월 격일 문 여닫기</strong>
+              <span class="d">꽃이 적은 1~2월에는 출입문을 격일로 여닫아 활동벌을 10마리 이하로 맞춥니다. 과수정으로 생기는 기형과를 막습니다.</span>
+              <em>유튜브 쇼츠 보기</em>
+            </a>
+          </li>
+          <li>
+            <a href="https://youtube.com/shorts/xY1EkfRIii4">
+              <span class="k">토마토</span>
+              <strong>토마토 수정벌 — 수정흔 70~80% 교체 신호</strong>
+              <span class="d">1m 선반 위에 두고 4시간 이상 안정시킨 뒤 오후에 엽니다. 시든 꽃 30개를 살펴 수정흔이 70~80% 아래로 줄면 교체 신호입니다.</span>
+              <em>유튜브 쇼츠 보기</em>
+            </a>
+          </li>
+        </ul>
+      </div>
 
       <p class="crop-lead">작물별 실전 가이드 — 딸기 · 토마토 · 과수 · 블루베리</p>
       <ul class="crop-guides">

@@ -99,7 +99,7 @@
           "name": "딸기·토마토 몇 평에 몇 통이 필요한가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "딸기·방울토마토·블루베리는 200평당 1통, 완숙토마토는 300평당 1통, 과수(사과·배·복숭아 등)는 200평당 1통을 권장합니다. 하우스 구조와 꽃의 양에 따라 달라질 수 있으므로 010-5702-6009로 상담해 주세요."
+            "text": "딸기·방울토마토·블루베리는 200평당 1통, 완숙토마토는 300평당 1통, 과수(사과·배·복숭아 등)는 200평당 1통을 권장합니다. 하우스 구조와 꽃의 양에 따라 달라질 수 있으므로 010-5702-6009로 상담해 주세요. 작물별 자세한 기준은 딸기·토마토·과수·블루베리 가이드를 참고하세요."
           }
         },
         {
@@ -593,6 +593,26 @@
     .faq{grid-template-columns:1fr 1fr;gap:16px}
     section{padding-top:72px}
   }
+  /* 작물별 사용 가이드 */
+  .crop-lead{
+    margin:26px 0 0;padding-top:22px;border-top:1px solid var(--line);
+    font-family:"Hahmlet",serif;font-size:.95rem;color:var(--ink-soft);
+  }
+  .crop-guides{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0 0;padding:0;list-style:none}
+  .crop-guides a{
+    display:flex;flex-direction:column;gap:3px;height:100%;
+    text-decoration:none;background:var(--card);border:1px solid var(--line);
+    border-radius:6px;padding:16px 18px;min-width:0;
+  }
+  .crop-guides strong{font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:1.08rem;line-height:1.45}
+  .crop-guides span{font-size:.86rem;color:var(--ink-soft)}
+  .crop-guides em{font-style:normal;font-family:"Hahmlet",serif;font-size:.78rem;color:var(--cheong);margin-top:6px}
+  @media (min-width:760px){
+    .crop-guides{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (min-width:1000px){
+    .crop-guides{grid-template-columns:repeat(4,1fr)}
+  }
   @media (prefers-reduced-motion: reduce){
     *{transition:none !important;animation:none !important}
   }
@@ -971,6 +991,38 @@
           </div>
         </li>
       </ul>
+
+      <p class="crop-lead">작물별 실전 가이드 — 딸기 · 토마토 · 과수 · 블루베리</p>
+      <ul class="crop-guides">
+        <li>
+          <a href="strawberry.html">
+            <strong>딸기 수정벌</strong>
+            <span>200평당 1통 · 겨울철 개화율 10% 투입 · 바닥 냉기 차단과 단열 스마트 케이스</span>
+            <em>가이드 보기 →</em>
+          </a>
+        </li>
+        <li>
+          <a href="tomato.html">
+            <strong>토마토(방울·완숙) 수정벌</strong>
+            <span>방울 200평당 1통 · 완숙 300평당 1통 · 출입문 조절과 농약 살포 전후 회수</span>
+            <em>가이드 보기 →</em>
+          </a>
+        </li>
+        <li>
+          <a href="orchard.html">
+            <strong>사과·배·복숭아·참외 과수</strong>
+            <span>과수 200평당 1통 · 저온기·개화기 활동성 · 농협·기술센터 대량 문의</span>
+            <em>가이드 보기 →</em>
+          </a>
+        </li>
+        <li>
+          <a href="blueberry.html">
+            <strong>블루베리 수정벌</strong>
+            <span>200평당 1통 · 시설·비가림 착과율 향상 · 설탕물 관리와 원주 방문 수령</span>
+            <em>가이드 보기 →</em>
+          </a>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -991,7 +1043,7 @@
 
         <div class="faq-item">
           <dt><span class="q" aria-hidden="true">Q</span>딸기·토마토 몇 평에 몇 통이 필요한가요?</dt>
-          <dd>딸기·방울토마토·블루베리는 200평당 1통, 완숙토마토는 300평당 1통, 과수(사과·배·복숭아 등)는 200평당 1통을 권장합니다. 하우스 구조와 꽃의 양에 따라 달라질 수 있으므로 <a href="tel:01057026009">010-5702-6009</a>로 상담해 주세요.</dd>
+          <dd>딸기·방울토마토·블루베리는 200평당 1통, 완숙토마토는 300평당 1통, 과수(사과·배·복숭아 등)는 200평당 1통을 권장합니다. 하우스 구조와 꽃의 양에 따라 달라질 수 있으므로 <a href="tel:01057026009">010-5702-6009</a>로 상담해 주세요. 작물별 자세한 기준은 <a href="strawberry.html">딸기</a>·<a href="tomato.html">토마토</a>·<a href="orchard.html">과수</a>·<a href="blueberry.html">블루베리</a> 가이드를 참고하세요.</dd>
         </div>
 
         <div class="faq-item">

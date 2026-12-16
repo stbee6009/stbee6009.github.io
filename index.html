@@ -353,6 +353,16 @@
   }
   .feature-txt h3{font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:1.16rem;margin:0 0 8px;line-height:1.4}
   .feature-txt p{margin:0;color:var(--ink-soft);font-size:.93rem}
+  /* press */
+  .press{margin:30px 0 0}
+  .press h3{font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:1.24rem;margin:4px 0 4px;line-height:1.4}
+  .press-lead{margin:0 0 14px;color:var(--ink-faint);font-size:.9rem}
+  .press-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:14px}
+  .press-list li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--cheong);border-radius:5px;padding:18px 20px;min-width:0}
+  .press-tag{display:inline-block;font-family:"Hahmlet",serif;font-size:.72rem;letter-spacing:.1em;color:var(--cheong);border:1px solid var(--cheong);border-radius:2px;padding:2px 8px;margin-bottom:8px}
+  .press-list h4{font-family:"Hahmlet",serif;font-weight:700;font-size:1.02rem;line-height:1.5;margin:0 0 2px}
+  .press-sub{margin:0 0 8px;font-size:.86rem;color:var(--ink-faint)}
+  .press-list li p:last-child{margin:0;color:var(--ink-soft);font-size:.93rem}
   /* products */
   .products{display:grid;grid-template-columns:1fr;gap:16px}
   .card{
@@ -577,6 +587,7 @@
     .btn{flex:0 0 auto}
     .window{max-width:100%;aspect-ratio:5/6;max-height:600px}
     .strengths{grid-template-columns:repeat(3,1fr)}
+    .press-list{grid-template-columns:repeat(2,1fr)}
     .feature{grid-template-columns:1.15fr 1fr;align-items:stretch}
     .feature img{aspect-ratio:8/5;height:auto;align-self:center}
     .feature-txt{display:flex;flex-direction:column;justify-content:center;padding:28px 30px}
@@ -698,6 +709,26 @@
             설탕물 손잡이까지 한 번 더 손봤습니다.
           </p>
         </div>
+      </div>
+
+      <div class="press" aria-labelledby="press-title">
+        <span class="sec-no">PRESS · TECH</span>
+        <h3 id="press-title">언론 보도 · 신기술 소개</h3>
+        <p class="press-lead">강한벌이 지역 언론에 소개된 내용과 농촌진흥청 신기술 시범사업 참여 내용을 옮겼습니다.</p>
+        <ul class="press-list">
+          <li>
+            <span class="press-tag">신기술 활용사례</span>
+            <h4>온습도 등 최적 사육 환경 조성…생산성 향상 효과</h4>
+            <p class="press-sub">뒤영벌 생산 고효율화 스마트 사육시설 기술</p>
+            <p>농촌진흥청 국립농업과학원과 강원 원주시농업기술센터가 추진한 ‘뒤영벌 생산 고효율화 스마트 사육시설 기술’ 시범사업을 도입한 &lt;강한벌&gt; 김남영 대표를 만난 기사입니다. 이 기술을 도입하면 화분매개용 뒤영벌의 생산성을 높여 농가 소득에 도움이 되고 안정적인 수정벌 공급체계도 구축할 수 있다고 소개합니다. 사진에는 김남영 대표와 국립농업과학원 이경용 연구원이 스마트 사육 시스템에서 생산된 뒤영벌을 들어 보이는 모습이 담겼습니다.</p>
+          </li>
+          <li>
+            <span class="press-tag">축산일보 · 2023년 1월 2일 · 김순주 기자</span>
+            <h4>꿀벌과 뒤영벌 혼합 활용 시 고추 생산량 증가</h4>
+            <p class="press-sub">시설고추재배 시 화분매개곤충인 꿀벌과 뒤영벌의 효율적 활용</p>
+            <p>화분매개곤충은 수정 노동력을 줄이고 작물의 생산성과 품질을 향상시키는 이점이 있어, 전 세계 작물 생산량 3분의 1 이상은 곤충의 꽃가루받이 활동에 의지하고 있으며 그 이용률은 크게 늘고 있다고 전합니다.</p>
+          </li>
+        </ul>
       </div>
     </div>
   </section>

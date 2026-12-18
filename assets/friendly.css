@@ -39,3 +39,17 @@ table{border-radius:16px;overflow:hidden;background:#fff}
 footer{background:#2e3a31!important;color:#e8efe9!important}
 footer a{color:#ffd98a!important}
 @media(max-width:640px){.gb-top-in{padding:9px 14px;gap:10px}.gb-brand img{width:46px;height:46px;border-radius:14px}.gb-brand b{font-size:20px}.gb-nav{width:100%;display:grid;grid-template-columns:1fr 1fr}.gb-nav a{text-align:center;padding:11px 8px;font-size:14.5px}.hero{padding:30px 0 38px!important}.hero img[src*='logo']{width:min(260px,72vw)!important}}
+/* JSON 기준: 딥그린 #1F3A2E · 골드 #E5A00D · 오프화이트 · Pretendard 16px */
+:root{--gb-ink:#1F3A2E;--gb-green:#1F3A2E;--gb-green-d:#162c22;--gb-honey:#E5A00D;--gb-cream:#FBF8F1;--gb-line:#E9DFC8}
+body{font-size:16px;line-height:1.65;background:#FBF8F1!important}
+.gb-nav a.gb-call{background:#1F3A2E;border-color:#1F3A2E}
+.hero{background:linear-gradient(180deg,#FFFFFF 0%,#FBF3DE 100%)!important}
+.hero h1 em,.hero h1 strong{color:#B87E08!important}
+.btn-primary,.btn-call{background:#1F3A2E!important;border-color:#1F3A2E!important}
+footer{background:#1F3A2E!important}
+/* 탭·아카이브 카드: 눌러보기 쉬운 카드형 */
+.tabs a,.tab,[role='tab']{border-radius:999px!important;font-weight:750}
+.archive-card,.guide-card,.post-card{border-radius:22px!important;overflow:hidden;background:#fff;border:1px solid var(--gb-line);box-shadow:0 6px 22px rgba(31,58,46,.07)}
+/* 모바일 하단 고정 바: 전화 · 카카오 · 주문 */
+.gb-bottom{display:none}
+@media(max-width:760px){.actionbar{display:none!important}body{padding-bottom:76px}.gb-bottom{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:1001;background:#fff;border-top:1px solid var(--gb-line);box-shadow:0 -6px 24px rgba(31,58,46,.12);padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px}.gb-bottom a{text-align:center;text-decoration:none;font-weight:850;font-size:15px;padding:13px 4px;border-radius:14px;color:#1F3A2E;background:#F3EFE3}.gb-bottom a.gb-b-call{background:#1F3A2E;color:#fff}.gb-bottom a.gb-b-kakao{background:#FEE500;color:#191919}.gb-bottom a.gb-b-order{background:#E5A00D;color:#fff}}

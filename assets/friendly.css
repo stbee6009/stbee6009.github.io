@@ -70,3 +70,6 @@ body::before,body::after{display:none!important}
 .hero figure img{border-radius:28px!important;filter:none!important;opacity:1!important;box-shadow:var(--gb-shadow)}
 .hero figcaption{color:var(--gb-sub)!important;background:none!important}
 @media(max-width:640px){.gb-top-in{gap:8px}.gb-brand img{width:70px;height:42px}.gb-brand b{font-size:19px}.gb-nav{grid-template-columns:repeat(4,1fr);gap:6px}.gb-nav a{font-size:13px;padding:10px 2px;white-space:nowrap}}
+.hero figure::before,.hero figure::after,figure::before,figure::after{display:none!important;content:none!important}
+.hero figcaption{position:static!important;text-align:center;margin-top:10px}
+.dancheong,.pattern,.strip,.band,.topband{display:none!important}

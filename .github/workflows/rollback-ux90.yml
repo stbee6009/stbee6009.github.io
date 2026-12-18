@@ -25,7 +25,7 @@ jobs:
                   return
               s = s.replace(old, new)
               print('replaced:', old[:50])
-          rep('<a class="btn btn-ghost" href="calculator.html">내 농장 통수 계산</a>', '<a class="btn btn-ghost" href="calculator.html">내 농장 통수 계산</a>\n          <a class="btn btn-ghost" href="guide.html">자료실</a>', True)
+          import re; m=re.search(r'<a[^>]*href="calculator\.html"[^>]*>.*?</a>', s); assert m, 'calculator link not found'; cls=re.search(r'class="([^"]*)"', m.group(0)); s=s[:m.end()]+' <a class="'+(cls.group(1) if cls else 'btn')+'" href="guide.html">자료실</a>'+s[m.end():]; print('guide link inserted after', m.group(0)[:80])
           rep('약 30일 권장 · 최대 45일', '한 통을 30~45일, 오래 사용')
           rep('교체 시기는 언제인가요?', '한 통을 얼마나 오래 쓸 수 있나요?')
           rep('보통 1.5~2개월마다 교체를 권합니다.', '한 통으로 보통 1.5~2개월가량 오래 씁니다.')
@@ -73,7 +73,7 @@ jobs:
               raise SystemExit('style close not found')
           s = s.replace('</style>', css + '</style>', 1)
           section = '<section id="real-photos" class="section container"><p class="eyebrow">현장 실사</p><h2>농가와 사육장에서 찍은 그대로</h2><p>블로그와 인스타그램에 올린 현장 사진을 모았습니다. 한 통을 오래 쓰는 모습까지, 꾸미지 않은 실사로 확인하세요.</p><div class="real-grid">' + ''.join(cards) + '</div><div class="real-more"><a class="btn btn-ghost" href="https://blog.naver.com/minja6009" target="_blank" rel="noopener">블로그에서 더 보기</a><a class="btn btn-ghost" href="https://www.instagram.com/st_bee6009/" target="_blank" rel="noopener">인스타그램에서 더 보기</a></div></section>'
-          rep('<section id="videos"', section + '<section id="videos"', True)
+          vm=re.search(r'<section[^>]*id="videos"[^>]*>', s); assert vm, 'videos section not found'; s=s[:vm.start()]+section+s[vm.start():]; print('photo section inserted')
           p.write_text(s, encoding='utf-8')
           menu = pathlib.Path('assets/menu.js')
           if menu.exists():

@@ -95,3 +95,7 @@ main strong,main b{color:#6b4700}
 .hero strong,.hero b{color:inherit}
 main h3{color:#241a08}
 footer strong,footer b{color:inherit}
+/* v7 실제 버튼 영역 */
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.hero .cta .btn{min-height:52px;display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:640px){.hero .cta .btn{flex:1 1 44%}}

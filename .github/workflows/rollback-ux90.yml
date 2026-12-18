@@ -1,0 +1,89 @@
+name: rollback-ux90
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore UX90 and apply edits
+        run: |
+          git checkout 865e542a79bdfe37f28e2560bb83284b9643b978 -- index.html
+          python3 - <<'PY'
+          import pathlib, urllib.request
+          p = pathlib.Path('index.html')
+          s = p.read_text(encoding='utf-8')
+          def rep(old, new, need=False):
+              global s
+              if old not in s:
+                  print('missing:', old[:70])
+                  if need:
+                      raise SystemExit('required text not found: ' + old[:70])
+                  return
+              s = s.replace(old, new)
+              print('replaced:', old[:50])
+          rep('<a class="btn btn-ghost" href="calculator.html">내 농장 통수 계산</a>', '<a class="btn btn-ghost" href="calculator.html">내 농장 통수 계산</a>\n          <a class="btn btn-ghost" href="guide.html">자료실</a>', True)
+          rep('약 30일 권장 · 최대 45일', '한 통을 30~45일, 오래 사용')
+          rep('교체 시기는 언제인가요?', '한 통을 얼마나 오래 쓸 수 있나요?')
+          rep('보통 1.5~2개월마다 교체를 권합니다.', '한 통으로 보통 1.5~2개월가량 오래 씁니다.')
+          rep('<h3>교체 시기</h3>', '<h3>오래 쓰는 기간</h3>')
+          rep('약 45일 교체', '약 45일 사용')
+          rep('교체 신호', '활동이 줄어드는 신호')
+          rep('30일 교체 권장', '30~45일 오래 사용')
+          rep('45일이 지나면 긴급 교체', '상태를 보며 오래 사용')
+          rep('일찍 교체하세요', '오래 쓸 수 있도록 관리하세요')
+          rep('교체 시기 조회', '사용 기간 조회')
+          rep('금방 약해', '오래 쓰려면')
+          photos = [
+            ('real-1.jpg', '블로그', '사육장에서 키우는 수정벌', ['https://mblogthumb-phinf.pstatic.net/MjAyNjEyMThfMTE4/MDAxNzk3NTcwODU4OTAw.Na3REt7PCYOjtLvTDe9xJDk9YsrXnrYl-1FB3xjT70cg.AojbA2ceXo-YELUXW-4C_h2jybnUqoFEnuJ1ibPZyR8g.JPEG/img1_intro.jpg?type=w966', 'https://mblogthumb-phinf.pstatic.net/MjAyNjEyMThfMTE4/MDAxNzk3NTcwODU4OTAw.Na3REt7PCYOjtLvTDe9xJDk9YsrXnrYl-1FB3xjT70cg.AojbA2ceXo-YELUXW-4C_h2jybnUqoFEnuJ1ibPZyR8g.JPEG/img1_intro.jpg?type=ffn300_300']),
+            ('real-2.jpg', '블로그', '딸기 하우스에 놓인 벌통', ['https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTdfMjEx/MDAxNzk3NDY4Njk1NjI0.fZ-6zv46dvltYWer2wQiFNyFatL-Z78ttet5Jfk-0Ogg.oqNF8NSVlI5ZNaT9GhJH8-7QjeVF7KPwD9FlvDulU80g.JPEG/g2_a.jpg?type=w966', 'https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTdfMjEx/MDAxNzk3NDY4Njk1NjI0.fZ-6zv46dvltYWer2wQiFNyFatL-Z78ttet5Jfk-0Ogg.oqNF8NSVlI5ZNaT9GhJH8-7QjeVF7KPwD9FlvDulU80g.JPEG/g2_a.jpg?type=ffn300_300']),
+            ('real-3.jpg', '블로그', '참외꽃을 찾는 수정벌', ['https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTdfMTcw/MDAxNzk3NDY2ODM5NjQz.ZhSiuVfDsSpz6hyLQXg4tf8O47QruwOolrdvG-nXZEMg.sNpOMF0ec1E1Vs10b-S_Sal_qbhXz_z0mxsGmWVHLvcg.JPEG/g1_a.jpg?type=w966', 'https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTdfMTcw/MDAxNzk3NDY2ODM5NjQz.ZhSiuVfDsSpz6hyLQXg4tf8O47QruwOolrdvG-nXZEMg.sNpOMF0ec1E1Vs10b-S_Sal_qbhXz_z0mxsGmWVHLvcg.JPEG/g1_a.jpg?type=ffn300_300']),
+            ('real-4.jpg', '블로그', '강릉 딸기 농가 납품 현장', ['https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTFfNzQg/MDAxNzk2OTQ5MTE4ODUx.esiPd1SG2xIsDToPVgY_eKQKjUUmnWq1MLjzUy5YdJcg.3wcEJHE0AjdvGfexxU5kTeUumGFMFE9mfAwNCqp1LVUg.JPEG/1000002888-4a71151bafbb48a587a6bed7ba0da91c.jpg?type=w966', 'https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTFfNzQg/MDAxNzk2OTQ5MTE4ODUx.esiPd1SG2xIsDToPVgY_eKQKjUUmnWq1MLjzUy5YdJcg.3wcEJHE0AjdvGfexxU5kTeUumGFMFE9mfAwNCqp1LVUg.JPEG/1000002888-4a71151bafbb48a587a6bed7ba0da91c.jpg?type=ffn300_300']),
+            ('real-5.jpg', '인스타그램', '통 안에서 자라는 봉군', ['https://scontent-icn2-1.cdninstagram.com/v/t51.82787-15/957892694_18120302618595687_7717084533413405704_n.jpg?stp=c0.280.720.720a_dst-jpg_e15_s320x320_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDA0OTUwMDIyOTQyMzQ5NDA3MzE4MTIwMzAyNjE1NTk1Njg3.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fZGVmYXVsdF9jb3Zlcl9mcmFtZS5DMy4hQWFCMDh4U0JIb1cifQ%3D%3D&_nc_ohc=S7HSix2M1SkQ7kNvwFlDlhW&_nc_oc=AdqWNDLrUo5j-5XahY8A29agjIPluN8nqkuwR4SVHnA53tHEKg-BjXac-L7LZRonTQo&_nc_zt=23&_nc_ht=scontent-icn2-1.cdninstagram.com&_nc_gid=jepWTHX3o-J2CH8QCDc4Rg&_nc_ss=7b789&_nc_ct=FQQlBhUKLDwVCBUEJQQAAAA&oh=00_AQXp7KVwunncWIpczaA0UJeWOMLcMnHCCF__5_fxN79V5Q&oe=6B2AE111']),
+            ('real-6.jpg', '인스타그램', '벌통 출입문을 오가는 수정벌', ['https://scontent-icn2-1.cdninstagram.com/v/t51.82787-15/959002136_18120963590595687_3070672707596572568_n.png?stp=c0.420.1080.1080a_dst-jpg_e15_s320x320_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MzIzNzcxMjQyOTg1MTYyNjE4MTIwOTYzNTg3NTk1Njg3.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjEwODAuc2RyLnZpZGVvX2RlZmF1bHRfY292ZXJfZnJhbWUuQzMuIUFhQjA4eFNCSG9XIn0%3D&_nc_ohc=UcsdIaEiGFIQ7kNvwH7St61&_nc_oc=AdqyOiDIYr_OKGUWmpNPeqLFJ-lJvSkSxKYDyWUFiWRRt61b0NbBiJ5SmSwSglM4Ki0&_nc_zt=23&_nc_ht=scontent-icn2-1.cdninstagram.com&_nc_gid=jepWTHX3o-J2CH8QCDc4Rg&_nc_ss=7b789&_nc_ct=FQQlBhUKLDwVCBUEJQQAAAA&oh=00_AQU9-IuSTrQQ-bEvUFu9k3kjfl9JxTvZljst3WZExg4AiA&oe=6B2AD09A']),
+          ]
+          cards = []
+          got = {'블로그': 0, '인스타그램': 0}
+          for name, source, caption, urls in photos:
+              data = None
+              for url in urls:
+                  try:
+                      req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0', 'Referer': 'https://blog.naver.com/minja6009'})
+                      with urllib.request.urlopen(req, timeout=30) as r:
+                          data = r.read()
+                      if len(data) > 8000 and data[:2] == b'\\xff\\xd8':
+                          break
+                      data = None
+                  except Exception as e:
+                      print('download failed', name, e)
+              if not data:
+                  continue
+              pathlib.Path('assets', name).write_bytes(data)
+              got[source] += 1
+              cards.append('<figure class="real-card"><img src="assets/' + name + '" alt="' + caption + '" loading="lazy"><figcaption><strong>' + caption + '</strong><span>' + source + ' 실사</span></figcaption></figure>')
+              print('photo', name, len(data))
+          print('photos got', got)
+          if got['블로그'] < 4 or got['인스타그램'] < 1:
+              raise SystemExit('photo download incomplete')
+          css = '.real-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.real-card{margin:0;background:#fff;border:1px solid #e7ddc8;border-radius:16px;overflow:hidden}.real-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.real-card figcaption{padding:14px 16px}.real-card strong{display:block;color:#2e2a22}.real-card span{color:#8a7f68;font-size:.9em}.real-more{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}@media(max-width:760px){.real-grid{grid-template-columns:repeat(2,1fr);gap:12px}}'
+          if '</style>' not in s:
+              raise SystemExit('style close not found')
+          s = s.replace('</style>', css + '</style>', 1)
+          section = '<section id="real-photos" class="section container"><p class="eyebrow">현장 실사</p><h2>농가와 사육장에서 찍은 그대로</h2><p>블로그와 인스타그램에 올린 현장 사진을 모았습니다. 한 통을 오래 쓰는 모습까지, 꾸미지 않은 실사로 확인하세요.</p><div class="real-grid">' + ''.join(cards) + '</div><div class="real-more"><a class="btn btn-ghost" href="https://blog.naver.com/minja6009" target="_blank" rel="noopener">블로그에서 더 보기</a><a class="btn btn-ghost" href="https://www.instagram.com/st_bee6009/" target="_blank" rel="noopener">인스타그램에서 더 보기</a></div></section>'
+          rep('<section id="videos"', section + '<section id="videos"', True)
+          p.write_text(s, encoding='utf-8')
+          menu = pathlib.Path('assets/menu.js')
+          if menu.exists():
+              m = menu.read_text(encoding='utf-8')
+              menu.write_text(m.replace('교체조회', '사용 기간'), encoding='utf-8')
+          print('done')
+          PY
+          rm .github/workflows/rollback-ux90.yml
+          git config user.name "stbee6009"
+          git config user.email "stbee6009@users.noreply.github.com"
+          git add -A -- index.html assets .github/workflows/rollback-ux90.yml
+          git commit -m "UX90 롤백·자료실 링크·오래 쓰는 표현·실사사진"
+          git push

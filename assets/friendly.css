@@ -138,3 +138,14 @@ img{height:auto}
 .table-wrap{overflow-x:auto!important}
 .table-wrap table{min-width:520px!important}
 }
+
+/* v11 오시는길 등 연한 글자 깨져 보이는 문제 보정 */
+.sec-sub{color:#3d3830!important;font-weight:600}
+.info-row .k,.info-row small,.map-note{color:#4a463f!important}
+footer .biz,footer .biz b,footer p{color:#f2efe6!important}
+footer a{color:#ffd98a!important}
+
+
+
+
+

@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="description" content="강한벌에서 구매하신 수정벌, 새 벌로 바꿀 시기를 챙겨드립니다." />
+<link rel="icon" href="logo.jpg" type="image/jpeg" />
+<title>강한벌 | 우리 벌 교체 시기 챙기기</title>
+<style>
+  :root{
+    --bg:#fff8ec;
+    --surface:#fffdf8;
+    --surface-2:#fff3d9;
+    --ink:#2b2113;
+    --ink-2:#6d5c40;
+    --line:#f0dcb4;
+    --leaf:#3e7d3a;
+    --leaf-soft:#e8f3df;
+    --kakao:#fee500;
+    --on-kakao:#3a1d1d;
+    --amber:#e8890c;
+    --amber-strong:#c96f02;
+    --amber-soft:#fdf0da;
+    --on-amber:#241600;
+    --danger:#b3261e;
+    --danger-soft:#fdecea;
+    --ok:#1e7a34;
+    --ok-soft:#e6f4ea;
+    --shadow:0 16px 38px rgba(146,96,10,.16);
+    --radius:26px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1d1710;
+      --surface:#292017;
+      --surface-2:#33281a;
+      --ink:#fbf3e2;
+      --ink-2:#d8c6a4;
+      --line:#4d3d26;
+      --leaf:#9ed08a;
+      --leaf-soft:#26351f;
+      --kakao:#fee500;
+      --on-kakao:#3a1d1d;
+      --amber:#f5a623;
+      --amber-strong:#ffb84d;
+      --amber-soft:#3a2b12;
+      --on-amber:#241600;
+      --danger:#ff9d94;
+      --danger-soft:#3d1d1a;
+      --ok:#7fd79a;
+      --ok-soft:#1d3325;
+      --shadow:0 18px 44px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 12% 0%, var(--amber-soft) 0 90px, transparent 91px),
+      radial-gradient(circle at 96% 12%, var(--leaf-soft) 0 110px, transparent 111px),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:19px;
+    line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:620px;margin:0 auto;padding:24px 18px 56px}
+
+  /* 머리말: 농가님을 챙겨드리는 따뜻한 첫 화면 */
+  .hero{
+    position:relative;overflow:hidden;
+    background:linear-gradient(135deg,var(--amber-soft),var(--surface) 62%,var(--leaf-soft));
+    border:2px solid var(--line);border-radius:30px;
+    padding:24px 22px 20px;margin-bottom:20px;box-shadow:var(--shadow);
+  }
+  .hero-art{position:absolute;right:-8px;bottom:-10px;width:168px;height:auto;opacity:.95;pointer-events:none}
+  .hero .brand,.hero h1,.hero .lede{position:relative;z-index:1}
+  .brand{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+  .brand-logo{
+    display:block;width:min(340px,82%);height:auto;
+    background:#ffffff;border:2px solid var(--line);border-radius:20px;
+    padding:10px 14px;box-shadow:0 10px 24px rgba(146,96,10,.16);
+  }
+  .hex{flex:0 0 auto;width:46px;height:52px}
+  .brand-name{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+  .brand-sub{font-size:15px;color:var(--ink-2);line-height:1.3;font-weight:700}
+  h1{font-size:36px;line-height:1.28;letter-spacing:-.03em;margin:0 0 10px;font-weight:800;max-width:12em}
+  h1 .hl{color:var(--amber-strong)}
+  .lede{margin:0;color:var(--ink-2);font-size:19px;max-width:24em;font-weight:600}
+
+  .demo-banner{
+    display:none;
+    background:var(--amber-soft);
+    border:2px dashed var(--amber);
+    border-radius:14px;
+    padding:14px 16px;
+    font-weight:700;
+    font-size:17px;
+    margin-bottom:20px;
+  }
+  body.demo .demo-banner{display:block}
+
+  /* 단계 표시 */
+  .steps{display:flex;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+  .steps li{
+    flex:1;text-align:center;font-size:15px;font-weight:700;color:var(--ink-2);
+    padding:11px 4px;border-radius:999px;background:var(--surface);
+    border:1px solid var(--line);
+  }
+  .steps li .n{display:block;font-size:13px;font-weight:800;letter-spacing:.06em;margin-bottom:1px}
+  .steps li.on{background:var(--amber);border-color:var(--amber);color:var(--on-amber)}
+  .steps li.done{color:var(--amber-strong);border-color:var(--amber)}
+
+  .card{
+    background:var(--surface);
+    border:2px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:28px 22px;
+  }
+  .card h2{font-size:25px;margin:0 0 6px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+  .card .hint{margin:0 0 20px;color:var(--ink-2);font-size:17px}
+
+  label{display:block;font-weight:800;font-size:18px;margin:0 0 8px}
+  .field{margin-bottom:20px}
+  input{
+    width:100%;
+    min-height:62px;
+    font:inherit;
+    font-size:21px;
+    font-weight:600;
+    color:var(--ink);
+    background:var(--surface);
+    border:2px solid var(--line);
+    border-radius:18px;
+    padding:12px 16px;
+    outline:none;
+  }
+  input::placeholder{color:var(--ink-2);font-weight:400;font-size:19px}
+  input:focus{border-color:var(--amber);box-shadow:0 0 0 4px var(--amber-soft)}
+  input.code{
+    text-align:center;
+    font-size:32px;
+    font-weight:800;
+    letter-spacing:.35em;
+    text-indent:.35em;
+    min-height:76px;
+  }
+  .field-note{font-size:15px;color:var(--ink-2);margin-top:7px}
+
+  button{font:inherit;cursor:pointer}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;min-height:66px;
+    border:0;border-radius:999px;
+    background:var(--amber);color:var(--on-amber);
+    box-shadow:0 10px 22px rgba(201,111,2,.28);
+    font-size:21px;font-weight:800;letter-spacing:-.01em;
+    padding:14px 18px;
+    text-decoration:none;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn[disabled]{opacity:.55;cursor:default;transform:none}
+  .btn.ghost{
+    background:var(--surface);color:var(--ink);
+    border:2px solid var(--line);font-size:18px;min-height:56px;box-shadow:none;
+  }
+  .btn.kakao{background:var(--kakao);color:var(--on-kakao);box-shadow:0 10px 22px rgba(180,150,0,.30)}
+  .btn .ic,.card h2 .ic{flex:0 0 auto;width:28px;height:28px}
+  .card h2 .ic{width:34px;height:34px}
+  .ic-badge{
+    flex:0 0 auto;width:46px;height:46px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--amber-soft);border:2px solid var(--line);
+  }
+  .ic-badge .ic{width:27px;height:27px}
+  .ic-badge.leaf{background:var(--leaf-soft)}
+  .ic-badge.kakao{background:var(--kakao)}
+  .btn-row{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+  .link-btn{
+    background:none;border:0;color:var(--amber-strong);
+    font-size:17px;font-weight:700;text-decoration:underline;
+    min-height:44px;padding:8px 4px;
+  }
+  .link-btn[disabled]{color:var(--ink-2);text-decoration:none}
+
+  .msg{
+    display:none;border-radius:14px;padding:15px 16px;
+    font-size:17px;font-weight:600;margin:0 0 18px;line-height:1.5;
+  }
+  .msg.show{display:block}
+  .msg.err{background:var(--danger-soft);color:var(--danger)}
+  .msg.ok{background:var(--ok-soft);color:var(--ok)}
+  .msg.info{background:var(--amber-soft);color:var(--ink)}
+
+  [hidden]{display:none !important}
+
+  /* 결과 */
+  .result-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .purchase{border-top:1px solid var(--line);padding:22px 0 4px;margin-top:18px}
+  .purchase:first-of-type{border-top:0;margin-top:6px;padding-top:8px}
+  .date-row{
+    display:flex;align-items:center;gap:14px;
+    background:var(--surface-2);border:2px solid var(--line);
+    border-radius:22px;padding:16px 18px;margin-bottom:12px;
+  }
+  .date-row .what{flex:1}
+  .date-row .what{font-size:17px;font-weight:700;color:var(--ink-2);line-height:1.35}
+  .date-row .what small{display:block;font-size:14px;font-weight:600}
+  .date-row .when{font-size:23px;font-weight:800;letter-spacing:-.02em;text-align:right;line-height:1.3;white-space:nowrap}
+  .date-row .when small{display:block;font-size:15px;font-weight:700;color:var(--ink-2)}
+  .date-row.consult{border-color:var(--amber);background:var(--amber-soft)}
+  .date-row.consult .when small{color:var(--amber-strong)}
+  .date-row.replace{border:2px solid var(--amber)}
+  .status{
+    border-radius:18px;padding:15px 16px;font-size:18px;font-weight:700;
+    background:var(--ok-soft);color:var(--ok);margin:4px 0 6px;line-height:1.5;
+  }
+  .status.due{background:var(--amber-soft);color:var(--ink)}
+  .status.over{background:var(--danger-soft);color:var(--danger)}
+
+  .call{
+    margin-top:24px;background:linear-gradient(135deg,var(--leaf-soft),var(--surface));
+    border:2px solid var(--line);
+    border-radius:var(--radius);padding:24px 22px;text-align:center;box-shadow:var(--shadow);
+  }
+  .call .btn{margin-top:10px}
+  .call .btn.ghost{margin-top:10px}
+  .call p{margin:0 0 14px;font-size:18px;color:var(--ink-2)}
+  .call .num{font-size:15px;font-weight:700;opacity:.85}
+  .foot{margin-top:26px;text-align:center;font-size:16px;color:var(--ink-2)}
+  .foot a{color:var(--amber-strong);font-weight:700;display:inline-block;padding:10px 6px;min-height:44px}
+
+  @media (max-width:420px){
+    h1{font-size:31px}
+    .hero-art{width:118px;opacity:.55}
+    .date-row{flex-wrap:wrap}
+    .date-row .when{margin-left:60px;text-align:left}
+    input.code{font-size:28px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;animation:none !important}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <svg class="hero-art" viewBox="0 0 180 150" aria-hidden="true">
+      <path d="M8 34c28-22 44 10 70-6 20-12 34 4 52-8" fill="none" stroke="var(--amber-strong)" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/>
+      <g>
+        <ellipse cx="118" cy="34" rx="17" ry="10" fill="#ffffff" opacity=".9" transform="rotate(-24 118 34)"/>
+        <ellipse cx="146" cy="34" rx="17" ry="10" fill="#ffffff" opacity=".65" transform="rotate(24 146 34)"/>
+        <ellipse cx="132" cy="56" rx="21" ry="24" fill="#f5a623"/>
+        <path d="M113 48h38M111.5 62h41" stroke="#3a2a12" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="125" cy="40" r="3" fill="#3a2a12"/><circle cx="139" cy="40" r="3" fill="#3a2a12"/>
+        <path d="M127 47c3 3 7 3 10 0" fill="none" stroke="#3a2a12" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+      <g stroke="var(--leaf)" stroke-width="4" stroke-linecap="round">
+        <path d="M34 150v-42M78 150v-30M122 150v-38"/>
+      </g>
+      <g>
+        <circle cx="34" cy="96" r="10" fill="#f28bb4"/><circle cx="22" cy="106" r="10" fill="#f7a8c4"/><circle cx="46" cy="106" r="10" fill="#f7a8c4"/><circle cx="34" cy="104" r="7" fill="#ffd23e"/>
+        <circle cx="78" cy="110" r="9" fill="#ffffff"/><circle cx="67" cy="119" r="9" fill="#ffffff"/><circle cx="89" cy="119" r="9" fill="#ffffff"/><circle cx="78" cy="117" r="6" fill="#ffd23e"/>
+        <circle cx="122" cy="102" r="10" fill="#ff9d5c"/><circle cx="110" cy="112" r="10" fill="#ffb27a"/><circle cx="134" cy="112" r="10" fill="#ffb27a"/><circle cx="122" cy="110" r="7" fill="#fff3b0"/>
+      </g>
+    </svg>
+    <div class="brand">
+      <img class="brand-logo" src="logo.jpg" alt="강한벌 — 국산 기술로 키워낸 건강한 우리 뒤영벌" width="1024" height="295" />
+    </div>
+    <h1>우리 벌, <span class="hl">새 벌로 바꿀 때</span>가 됐을까요?</h1>
+    <p class="lede">구매하신 날부터 교체 시기를 챙겨드립니다. 이름과 전화번호를 넣으면 카카오톡으로 인증번호를 보내드려요.</p>
+  </header>
+
+  <p class="demo-banner" role="note">예시 화면입니다. 아래에 나오는 날짜는 실제 구매 기록이 아닙니다.</p>
+
+  <ol class="steps" id="steps" aria-label="조회 단계">
+    <li data-step="1" class="on"><span class="n">1단계</span>정보 입력</li>
+    <li data-step="2"><span class="n">2단계</span>카카오 인증</li>
+    <li data-step="3"><span class="n">3단계</span>날짜 확인</li>
+  </ol>
+
+  <!-- 1단계: 이름 + 휴대전화번호 -->
+  <section class="card" id="panel-info" aria-labelledby="info-title">
+    <h2 id="info-title"><span class="ic-badge leaf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13C12 9 9 6.5 4.5 6.5c0 4.5 2.5 7 7.5 6.5Z" fill="currentColor" stroke="none" opacity=".75"/><path d="M12 11c0-4 3-6.5 7.5-6.5 0 4.5-2.5 7-7.5 6.5Z" fill="currentColor" stroke="none"/></svg></span>농가님, 반갑습니다</h2>
+    <p class="hint">주문하실 때 알려 주신 이름과 전화번호를 넣어 주세요. 다른 분 기록은 보이지 않게 본인 확인을 합니다.</p>
+
+    <p class="msg" id="info-msg" role="alert"></p>
+
+    <form id="form-info" novalidate>
+      <div class="field">
+        <label for="name">이름</label>
+        <input id="name" name="name" type="text" autocomplete="name"
+               placeholder="예) 홍길동" maxlength="30" />
+      </div>
+      <div class="field">
+        <label for="phone">휴대전화번호</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel"
+               inputmode="tel" placeholder="010-0000-0000" maxlength="13" />
+        <p class="field-note">이 번호의 카카오톡으로 인증번호를 보내드립니다.</p>
+      </div>
+      <button class="btn kakao" type="submit" id="btn-request"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.2 4.5 6.6-.2 1-.7 2.2-1.5 3.4 2-.2 3.9-1 5.2-1.9.6.1 1.2.1 1.8.1 5.5 0 10-3.6 10-8S17.5 3 12 3Z" fill="currentColor"/></svg><span class="btn-label">카카오톡으로 인증번호 받기</span></button>
+    </form>
+  </section>
+
+  <!-- 2단계: 인증번호 -->
+  <section class="card" id="panel-code" aria-labelledby="code-title" hidden>
+    <h2 id="code-title"><span class="ic-badge kakao"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.2 4.5 6.6-.2 1-.7 2.2-1.5 3.4 2-.2 3.9-1 5.2-1.9.6.1 1.2.1 1.8.1 5.5 0 10-3.6 10-8S17.5 3 12 3Z" fill="currentColor"/></svg></span>카카오톡을 확인해 주세요</h2>
+    <p class="hint"><strong id="sent-to"></strong> 카카오톡으로 보낸 6자리 숫자를 넣어 주세요. 5분 안에 넣으시면 됩니다.</p>
+
+    <p class="msg" id="code-msg" role="alert"></p>
+
+    <form id="form-code" novalidate>
+      <div class="field">
+        <label for="code">인증번호 6자리</label>
+        <input id="code" class="code" name="code" type="text" autocomplete="one-time-code"
+               inputmode="numeric" pattern="[0-9]*" placeholder="000000" maxlength="6" />
+      </div>
+      <div class="btn-row">
+        <button class="btn" type="submit" id="btn-verify"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="14.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="14.5" r="1.3" fill="currentColor" stroke="none"/></svg><span class="btn-label">우리 벌 날짜 확인하기</span></button>
+        <button class="btn ghost" type="button" id="btn-back">이름·번호 다시 입력하기</button>
+      </div>
+    </form>
+    <p style="text-align:center;margin:14px 0 0">
+      <button class="link-btn" type="button" id="btn-resend">인증번호 다시 받기</button>
+    </p>
+  </section>
+
+  <!-- 3단계: 결과 (구매일 / +30일 교체 권장 / +45일 빨리 교체하세요만 표시) -->
+  <section class="card" id="panel-result" aria-labelledby="result-title" hidden>
+    <div class="result-head">
+      <h2 id="result-title"><span class="ic-badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9" cy="6" rx="5" ry="3.4" fill="#fff" opacity=".85" transform="rotate(-24 9 6)"/><ellipse cx="16" cy="6" rx="5" ry="3.4" fill="#fff" opacity=".65" transform="rotate(24 16 6)"/><ellipse cx="12" cy="14" rx="6.5" ry="7" fill="#f5a623"/><path d="M6.2 11.5h11.6M5.8 15.5h12.4" stroke="#3a2a12" stroke-width="2.4" stroke-linecap="round"/><circle cx="10" cy="9" r="1" fill="#3a2a12"/><circle cx="14" cy="9" r="1" fill="#3a2a12"/></svg></span>챙겨드릴 날짜예요</h2>
+    </div>
+    <p class="hint" id="result-hint">구매일을 기준으로 계산한 날짜입니다.</p>
+
+    <p class="msg" id="result-msg" role="alert"></p>
+
+    <div id="purchases" aria-live="polite"></div>
+
+    <div class="btn-row" style="margin-top:20px">
+      <button class="btn ghost" type="button" id="btn-logout">확인했어요, 닫기</button>
+    </div>
+  </section>
+
+  <div class="call">
+    <p><strong>교체할 때가 되면 편하게 연락 주세요.</strong><br />작물과 하우스 평수를 알려주시면, 몇 통이 좋을지 같이 봐드립니다.</p>
+    <a class="btn" href="tel:01057026009"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3h3l1.5 4.5-2.2 1.7a12.5 12.5 0 0 0 5.9 5.9l1.7-2.2L21 14.4v3A2.6 2.6 0 0 1 18.2 20 16.8 16.8 0 0 1 4 5.8 2.6 2.6 0 0 1 6.6 3Z" fill="currentColor"/></svg><span>전화로 상담하기&nbsp;<span class="num">010-5702-6009</span></span></a>
+    <a class="btn ghost" href="https://stbee6009.github.io/calculator.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7"/><circle cx="9" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="9" cy="16" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="16" r="1.2" fill="currentColor" stroke="none"/></svg><span>내 하우스 몇 통인지 계산하기</span></a>
+    <a class="btn ghost" href="https://smartstore.naver.com/minja6009"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.5l2.2 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20.4" r="1.4" fill="currentColor" stroke="none"/><circle cx="17.5" cy="20.4" r="1.4" fill="currentColor" stroke="none"/></svg><span>스마트스토어에서 다시 주문하기</span></a>
+  </div>
+
+  <p class="foot"><a href="https://stbee6009.github.io/">강한벌 홈페이지 구경하기</a></p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ============================================================
+     서버 연동 설정
+     ------------------------------------------------------------
+     API_BASE: 교체조회 서버 주소. 홈페이지에 올릴 때 서버 주소를
+     여기에 넣습니다. (예: "https://api.example.com")
+     비워 두면 실제 조회는 동작하지 않고 안내 문구만 나옵니다.
+     이 파일에는 고객 정보나 비밀키를 넣지 않습니다.
+
+     서버가 제공해야 하는 주소 (모두 POST, JSON):
+       /v1/replacement/request-code  { name, phone }        → 카카오 알림톡으로 인증번호 발송, { challenge_id } 반환
+       /v1/replacement/verify        { challenge_id, code } → 인증, { session_token } 반환
+       /v1/replacement/lookup        {}                     → { purchase_date, recommended_date, urgent_date }
+       또는 { purchases: [{ purchase_date, recommended_date, urgent_date }] }
+       recommended_date = 구매일+30일(교체 권장 시기), urgent_date = 구매일+45일(빨리 교체하세요)
+       두 날짜가 없으면 구매일에서 계산합니다.
+       /v1/replacement/logout        {}                     → 세션 종료
+     결과 화면에는 구매일만 사용합니다. 가격·상품명·수량·주소는
+     서버가 보내더라도 화면에 표시하지 않습니다.
+     ============================================================ */
+  var API_BASE = "";
+
+  var DEMO = new URLSearchParams(location.search).get("demo") === "1";
+  var DEMO_CODE = "123456";
+  if (DEMO) document.body.classList.add("demo");
+
+  var $ = function (id) { return document.getElementById(id); };
+  var panels = { 1: $("panel-info"), 2: $("panel-code"), 3: $("panel-result") };
+  var state = { name: "", phone: "", challengeId: "", token: "", resendTimer: null };
+
+  function showStep(n) {
+    [1, 2, 3].forEach(function (i) {
+      panels[i].hidden = i !== n;
+    });
+    document.querySelectorAll("#steps li").forEach(function (li) {
+      var s = Number(li.getAttribute("data-step"));
+      li.classList.toggle("on", s === n);
+      li.classList.toggle("done", s < n);
+    });
+    var focusTarget = { 1: "name", 2: "code", 3: "result-title" }[n];
+    var el = $(focusTarget);
+    if (el && n !== 3) el.focus({ preventScroll: false });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function setMsg(id, text, kind) {
+    var el = $(id);
+    el.textContent = text || "";
+    el.className = "msg" + (text ? " show " + (kind || "err") : "");
+  }
+
+  function busy(btn, on, label) {
+    btn.disabled = on;
+    if (!label) return;
+    var span = btn.querySelector(".btn-label");
+    if (span) span.textContent = label; else btn.textContent = label;
+  }
+
+  /* ---------- 입력 정리·검사 ---------- */
+  function digits(v) { return (v || "").replace(/\D/g, ""); }
+
+  function formatPhone(v) {
+    var d = digits(v).slice(0, 11);
+    if (d.length < 4) return d;
+    if (d.length < 8) return d.slice(0, 3) + "-" + d.slice(3);
+    if (d.length === 10) return d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6);
+    return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+  }
+
+  $("phone").addEventListener("input", function (e) {
+    e.target.value = formatPhone(e.target.value);
+  });
+  $("code").addEventListener("input", function (e) {
+    e.target.value = digits(e.target.value).slice(0, 6);
+  });
+
+  function readInfo() {
+    var name = $("name").value.trim();
+    var phone = digits($("phone").value);
+    if (!name) return { error: "이름을 넣어 주세요." };
+    if (!/^01[016789]\d{7,8}$/.test(phone)) {
+      return { error: "휴대전화번호를 다시 확인해 주세요. 010으로 시작하는 번호를 넣어 주세요." };
+    }
+    return { name: name, phone: phone };
+  }
+
+  /* ---------- 서버 호출 ---------- */
+  function api(path, body) {
+    var headers = { "Content-Type": "application/json" };
+    if (state.token) headers["Authorization"] = "Bearer " + state.token;
+    return fetch(API_BASE.replace(/\/$/, "") + path, {
+      method: "POST",
+      headers: headers,
+      credentials: "include",
+      body: JSON.stringify(body || {})
+    }).then(function (res) {
+      return res.text().then(function (text) {
+        var data = {};
+        try { data = text ? JSON.parse(text) : {}; } catch (e) { data = {}; }
+        if (!res.ok) {
+          var err = new Error(data.message || data.error || "");
+          err.status = res.status;
+          throw err;
+        }
+        return data;
+      });
+    });
+  }
+
+  function friendlyError(err, fallback) {
+    if (err && err.status === 404) return "입력하신 정보와 맞는 구매 기록을 찾지 못했습니다. 이름과 번호를 다시 확인해 주세요.";
+    if (err && (err.status === 400 || err.status === 401)) return "인증번호가 맞지 않거나 시간이 지났습니다. 다시 받아 주세요.";
+    if (err && err.status === 429) return "요청이 너무 많습니다. 잠시 뒤에 다시 해 주세요.";
+    if (err && err.message) return err.message;
+    return fallback;
+  }
+
+  var NOT_CONNECTED =
+    "아직 온라인 확인을 준비 중입니다. " +
+    "강한벌 010-5702-6009로 전화 주시면 구매하신 날과 교체 시기를 바로 챙겨드립니다.";
+
+  /* ---------- 1단계: 인증번호 요청 ---------- */
+  function requestCode() {
+    var info = readInfo();
+    if (info.error) { setMsg("info-msg", info.error); return Promise.resolve(false); }
+    state.name = info.name;
+    state.phone = info.phone;
+
+    if (DEMO) {
+      $("sent-to").textContent = formatPhone(state.phone);
+      showStep(2);
+      setMsg("code-msg", "예시 화면이라 카카오톡은 가지 않습니다. 인증번호 " + DEMO_CODE + "을 넣어 보세요.", "info");
+      startResendCooldown();
+      return Promise.resolve(true);
+    }
+    if (!API_BASE) { setMsg("info-msg", NOT_CONNECTED, "info"); return Promise.resolve(false); }
+
+    var btn = $("btn-request");
+    busy(btn, true, "카카오톡으로 보내는 중…");
+    setMsg("info-msg", "");
+    return api("/v1/replacement/request-code", { name: state.name, phone: state.phone })
+      .then(function (data) {
+        state.challengeId = data.challenge_id || "";
+        $("sent-to").textContent = formatPhone(state.phone);
+        showStep(2);
+        setMsg("code-msg", "등록된 정보와 일치하면 카카오톡으로 인증번호를 보냅니다. 카카오톡이 안 오면 이름·번호를 확인하고 다시 받아 주세요.", "ok");
+        startResendCooldown();
+        return true;
+      })
+      .catch(function (err) {
+        setMsg("info-msg", friendlyError(err, "인증번호를 보내지 못했습니다. 잠시 뒤 다시 해 주세요."));
+        return false;
+      })
+      .then(function (ok) {
+        busy(btn, false, "카카오톡으로 인증번호 받기");
+        return ok;
+      });
+  }
+
+  $("form-info").addEventListener("submit", function (e) {
+    e.preventDefault();
+    requestCode();
+  });
+
+  function startResendCooldown() {
+    var btn = $("btn-resend");
+    var left = 30;
+    clearInterval(state.resendTimer);
+    btn.disabled = true;
+    btn.textContent = "인증번호 다시 받기 (" + left + "초 뒤)";
+    state.resendTimer = setInterval(function () {
+      left -= 1;
+      if (left <= 0) {
+        clearInterval(state.resendTimer);
+        btn.disabled = false;
+        btn.textContent = "인증번호 다시 받기";
+      } else {
+        btn.textContent = "인증번호 다시 받기 (" + left + "초 뒤)";
+      }
+    }, 1000);
+  }
+
+  $("btn-resend").addEventListener("click", function () {
+    if (DEMO) {
+      setMsg("code-msg", "예시 화면이라 카카오톡은 가지 않습니다. 인증번호 " + DEMO_CODE + "을 넣어 보세요.", "info");
+      startResendCooldown();
+      return;
+    }
+    if (!API_BASE) { setMsg("code-msg", NOT_CONNECTED, "info"); return; }
+    var btn = $("btn-resend");
+    btn.disabled = true;
+    api("/v1/replacement/request-code", { name: state.name, phone: state.phone })
+      .then(function (data) {
+        state.challengeId = data.challenge_id || "";
+        setMsg("code-msg", "등록된 정보와 일치하면 카카오톡으로 인증번호를 다시 보냅니다.", "ok");
+        startResendCooldown();
+      })
+      .catch(function (err) {
+        setMsg("code-msg", friendlyError(err, "인증번호를 다시 보내지 못했습니다. 잠시 뒤 다시 해 주세요."));
+        btn.disabled = false;
+      });
+  });
+
+  $("btn-back").addEventListener("click", function () {
+    clearInterval(state.resendTimer);
+    setMsg("code-msg", "");
+    $("code").value = "";
+    showStep(1);
+  });
+
+  /* ---------- 2단계: 인증 + 조회 ---------- */
+  $("form-code").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var code = digits($("code").value);
+    if (code.length !== 6) {
+      setMsg("code-msg", "인증번호 6자리를 모두 넣어 주세요.");
+      return;
+    }
+
+    if (DEMO) {
+      if (code !== DEMO_CODE) {
+        setMsg("code-msg", "인증번호가 맞지 않습니다. 예시 인증번호는 " + DEMO_CODE + "입니다.");
+        return;
+      }
+      var demoDate = new Date();
+      demoDate.setDate(demoDate.getDate() - 38);
+      renderResult([{
+        purchase: demoDate,
+        recommended: addDays(demoDate, 30),
+        urgent: addDays(demoDate, 45)
+      }], true);
+      showStep(3);
+      return;
+    }
+    if (!API_BASE) { setMsg("code-msg", NOT_CONNECTED, "info"); return; }
+
+    var btn = $("btn-verify");
+    busy(btn, true, "확인하는 중…");
+    setMsg("code-msg", "");
+
+    api("/v1/replacement/verify", { challenge_id: state.challengeId, code: code })
+      .then(function (data) {
+        state.token = data.session_token || data.token || data.accessToken || data.sessionToken || "";
+        return api("/v1/replacement/lookup", {}).catch(function (err) {
+          if (extractRecords(data).length) return data;
+          throw err;
+        });
+      })
+      .then(function (data) {
+        var records = extractRecords(data);
+        if (!records.length) {
+          setMsg("code-msg", "구매 기록을 찾지 못했습니다. 강한벌 010-5702-6009로 전화 주세요.");
+          return;
+        }
+        renderResult(records, false);
+        showStep(3);
+      })
+      .catch(function (err) {
+        setMsg("code-msg", friendlyError(err, "조회에 실패했습니다. 잠시 뒤 다시 해 주세요."));
+      })
+      .then(function () { busy(btn, false, "우리 벌 날짜 확인하기"); });
+  });
+
+  /* 서버 응답에서 구매일·교체 권장일·긴급 교체일만 꺼냅니다. 그 밖의 값은 쓰지 않습니다. */
+  function extractRecords(data) {
+    if (!data) return [];
+    var list = [];
+    if (Array.isArray(data.purchases)) list = data.purchases;
+    else if (Array.isArray(data.records)) list = data.records;
+    else if (Array.isArray(data.items)) list = data.items;
+    else list = [data];
+
+    var records = [];
+    list.forEach(function (item) {
+      if (!item) return;
+      var purchase = parseDate(item.purchase_date || item.purchaseDate || item.purchasedAt || item.date);
+      if (!purchase) return;
+      records.push({
+        purchase: purchase,
+        recommended: parseDate(item.recommended_date || item.recommendedDate) || addDays(purchase, 30),
+        urgent: parseDate(item.urgent_date || item.urgentDate) || addDays(purchase, 45)
+      });
+    });
+    records.sort(function (a, b) { return b.purchase - a.purchase; });
+    return records;
+  }
+
+  function parseDate(raw) {
+    if (!raw) return null;
+    var m = String(raw).match(/(\d{4})-(\d{2})-(\d{2})/);
+    if (m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    var d = new Date(raw);
+    return isNaN(d) ? null : new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  }
+
+  /* ---------- 3단계: 결과 표시 ---------- */
+  var WEEK = ["일", "월", "화", "수", "목", "금", "토"];
+  function fmt(d) {
+    return d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + WEEK[d.getDay()] + ")";
+  }
+  function addDays(d, n) {
+    var x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    x.setDate(x.getDate() + n);
+    return x;
+  }
+  function dayDiff(target) {
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.round((target - today) / 86400000);
+  }
+  function dday(n) {
+    if (n > 0) return n + "일 뒤";
+    if (n === 0) return "오늘입니다";
+    return Math.abs(n) + "일 지났습니다";
+  }
+
+  var ROW_ICONS = {
+    purchase: '<span class="ic-badge leaf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21v-8"/><path d="M12 13C12 9 9 6.5 4.5 6.5c0 4.5 2.5 7 7.5 6.5Z" fill="currentColor" stroke="none" opacity=".75"/><path d="M12 11c0-4 3-6.5 7.5-6.5 0 4.5-2.5 7-7.5 6.5Z" fill="currentColor" stroke="none"/></svg></span>',
+    consult: '<span class="ic-badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15" r="2" fill="currentColor" stroke="none"/></svg></span>',
+    replace: '<span class="ic-badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9" cy="6" rx="5" ry="3.4" fill="#fff" opacity=".85" transform="rotate(-24 9 6)"/><ellipse cx="16" cy="6" rx="5" ry="3.4" fill="#fff" opacity=".65" transform="rotate(24 16 6)"/><ellipse cx="12" cy="14" rx="6.5" ry="7" fill="#f5a623"/><path d="M6.2 11.5h11.6M5.8 15.5h12.4" stroke="#3a2a12" stroke-width="2.4" stroke-linecap="round"/></svg></span>'
+  };
+  function dateRow(cls, what, sub, date) {
+    return '<div class="date-row ' + cls + '">' + (ROW_ICONS[cls] || ROW_ICONS.purchase) +
+      '<div class="what">' + what + "<small>" + sub + "</small></div>" +
+      '<div class="when">' + fmt(date) + "<small>" + dday(dayDiff(date)) + "</small></div>" +
+      "</div>";
+  }
+
+  function renderResult(records, isDemo) {
+    $("result-hint").textContent = isDemo
+      ? "예시 날짜로 보여드리는 화면입니다. 실제 구매 기록이 아닙니다."
+      : state.name + "님, 받으신 날을 기준으로 챙겨드린 날짜입니다.";
+
+    var html = "";
+    records.forEach(function (rec, i) {
+      var rDiff = dayDiff(rec.recommended);
+      var uDiff = dayDiff(rec.urgent);
+
+      var status, cls;
+      if (uDiff < 0) {
+        cls = "status over";
+        status = "새 벌로 바꿀 때가 지났습니다. 지금 전화 주시면 바로 챙겨드립니다.";
+      } else if (rDiff <= 0) {
+        cls = "status due";
+        status = "새 벌을 준비하실 때가 됐습니다. " + fmt(rec.urgent) + " 전에 바꾸시면 좋습니다.";
+      } else {
+        cls = "status";
+        status = "아직은 괜찮습니다. " + fmt(rec.recommended) + "쯤 연락 주시면 새 벌을 준비해드립니다.";
+      }
+
+      html += '<div class="purchase">' +
+        (records.length > 1 ? '<p style="margin:0 0 12px;font-weight:800">' + (i + 1) + "번째로 받으신 벌</p>" : "") +
+        dateRow("purchase", "벌 받으신 날", "이 날부터 날짜를 셉니다", rec.purchase) +
+        dateRow("consult", "새 벌 준비하시면 좋아요", "받으신 날 + 30일 · 교체 권장", rec.recommended) +
+        dateRow("replace", "이제 꼭 바꿔주세요", "받으신 날 + 45일 · 빨리 교체", rec.urgent) +
+        '<p class="' + cls + '">' + status + "</p>" +
+        "</div>";
+    });
+    $("purchases").innerHTML = html;
+    setMsg("result-msg", "");
+  }
+
+  /* ---------- 조회 끝내기 ---------- */
+  $("btn-logout").addEventListener("click", function () {
+    function reset() {
+      state.token = "";
+      state.challengeId = "";
+      state.name = "";
+      state.phone = "";
+      $("name").value = "";
+      $("phone").value = "";
+      $("code").value = "";
+      $("purchases").innerHTML = "";
+      setMsg("info-msg", "");
+      showStep(1);
+    }
+    if (DEMO || !API_BASE) { reset(); return; }
+    api("/v1/replacement/logout", {}).then(reset, reset);
+  });
+})();
+</script>
+</body>
+</html>

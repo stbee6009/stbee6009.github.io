@@ -103,3 +103,23 @@ footer strong,footer b{color:inherit}
 .hero .cta .btn:first-child{flex:1 1 100%;font-size:19px}
 .hero .cta .btn:not(:first-child){flex:1 1 30%;min-height:46px;font-size:15px;padding:10px 8px}
 .news-card .open::after{content:none!important}
+/* v9 모바일 좌우폭 넘침 방지 */
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden;overflow-x:clip}
+img,video,iframe,canvas,svg{max-width:100%}
+.wrap,.gb-top-in{box-sizing:border-box;width:100%}
+main,section,header,footer,.hero{min-width:0;max-width:100%}
+[class*="grid"]>*,.gb-top-in>*,.hero-ctas>*,.hero .cta>*{min-width:0}
+.table-wrap{max-width:100%;overflow-x:auto}
+table{max-width:100%}
+pre{max-width:100%;overflow-x:auto}
+@media(max-width:640px){
+.wrap{padding-left:16px!important;padding-right:16px!important}
+.gb-top-in{padding-left:14px;padding-right:14px}
+.gb-nav,.hero-price,.hero-ctas,.hero .cta{max-width:100%}
+.hero-grid,.news-grid{grid-template-columns:minmax(0,1fr)!important}
+.hero h1{font-size:30px;line-height:1.25;overflow-wrap:break-word}
+.hero p,.hero .lead{overflow-wrap:break-word}
+.hero .cta .btn,.hero-ctas .btn{min-width:0;padding-left:8px;padding-right:8px}
+input,select,textarea,button{max-width:100%}
+}

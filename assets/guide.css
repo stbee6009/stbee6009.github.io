@@ -218,7 +218,7 @@ td{color:var(--ink-soft)}
 .shorts-list strong{font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:1.08rem;line-height:1.45;color:var(--ink)}
 .shorts-list .d{font-size:.88rem;color:var(--ink-soft);line-height:1.62}
 .shorts-list em{font-style:normal;font-family:"Hahmlet",serif;font-size:.78rem;color:var(--cheong);margin-top:5px}
-.shorts-list em::after{content:" ↗"}
+.shorts-list em::after{content:" >"}
 .shorts-inline{margin:14px 0 0}
 .shorts-inline a{
   display:inline-flex;align-items:center;gap:6px;min-height:40px;
@@ -226,8 +226,8 @@ td{color:var(--ink-soft)}
   background:var(--card);color:var(--hong);text-decoration:none;
   font-family:"Hahmlet",serif;font-size:.86rem;line-height:1.45;
 }
-.shorts-inline a::before{content:"▶";font-size:.68em}
-.shorts-inline a::after{content:"↗";font-size:.8em;opacity:.75}
+.shorts-inline a::before{content:">";font-size:.68em}
+.shorts-inline a::after{content:">";font-size:.8em;opacity:.75}
 /* order band */
 .orderband{margin-top:48px;padding:32px 0 34px;background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .orderband h2{margin:0 0 8px}

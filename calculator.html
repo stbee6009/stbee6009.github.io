@@ -33,7 +33,7 @@ function ruleFor(crop,house){
   var base={crop:crop,house:house,houseName:houseName,cropName:cropNames[crop],name:cropNames[crop]+' ('+houseName+')',consult:false};
   if(crop==='strawberry'&&house==='single'){base.per=200;base.price=65000;base.bees='80~100마리';return base;}
   if(crop==='strawberry'){base.per=250;base.price=70000;base.bees='120마리 이상';return base;}
-  if(crop==='ripe'){base.per=house==='multi'?400:300;base.price=70000;base.bees='120마리 이상';return base;}
+  if(crop==='ripe'){base.per=house==='multi'?350:300;base.price=70000;base.bees='120마리 이상';return base;}
   if(crop==='cherry'||crop==='blueberry'){base.per=house==='multi'?250:200;base.price=70000;base.bees='120마리 이상';return base;}
   if(crop==='fruit'){base.per=house==='outdoor'?300:(house==='multi'?250:200);base.price=70000;base.bees='150마리 기준';base.consult=true;return base;}
   base.per=200;base.price=70000;base.bees='120마리 이상';return base;

@@ -53,3 +53,10 @@ footer{background:#1F3A2E!important}
 /* 모바일 하단 고정 바: 전화 · 카카오 · 주문 */
 .gb-bottom{display:none}
 @media(max-width:760px){.actionbar{display:none!important}body{padding-bottom:76px}.gb-bottom{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:1001;background:#fff;border-top:1px solid var(--gb-line);box-shadow:0 -6px 24px rgba(31,58,46,.12);padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px}.gb-bottom a{text-align:center;text-decoration:none;font-weight:850;font-size:15px;padding:13px 4px;border-radius:14px;color:#1F3A2E;background:#F3EFE3}.gb-bottom a.gb-b-call{background:#1F3A2E;color:#fff}.gb-bottom a.gb-b-kakao{background:#FEE500;color:#191919}.gb-bottom a.gb-b-order{background:#E5A00D;color:#fff}}
+/* 로고 잘림 방지, 촌스러운 장식 정리 */
+.gb-brand img{width:92px;height:52px;object-fit:contain;background:#fff;padding:3px;border-radius:14px}
+.seal{display:none!important}
+.hero{border-top:none!important;border-image:none!important}
+body::before,body::after{display:none!important}
+.eyebrow{background:#FFF3D6!important;color:#8A5E06!important;border:1px solid #F0D9A0!important;border-radius:999px!important;padding:6px 14px!important;font-weight:800}
+@media(max-width:640px){.gb-brand img{width:78px;height:46px}}

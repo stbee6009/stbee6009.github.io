@@ -19,7 +19,7 @@
 <button class="btn copy" id="copyBtn" type="button" onclick="copyMsg()" disabled>상담 내용 복사하기</button>
 <div class="msg" id="msgBox"></div>
 <p class="note">문자 버튼을 누르면 계산 내용이 문자에 자동으로 들어갑니다. 카카오톡은 상담 내용을 복사한 뒤 채널 채팅에 붙여넣어 주세요.</p></div>
-<p>위 통수는 기본 기준입니다. 하우스 구조, 꽃의 양, 날씨에 따라 달라질 수 있어 정확한 수량은 상담 후 정하는 것이 좋습니다. 과수(사과·배·복숭아)는 하우스 단동 200평·하우스 연동 250평·노지 300평당 1통, 150마리 기준으로 상담이 필요하며, 예상 금액은 통당 70,000원(배송비 포함)으로 먼저 계산합니다.</p>
+<p>위 통수는 기본 기준입니다. 하우스 구조, 꽃의 양, 날씨에 따라 달라질 수 있어 정확한 수량은 상담 후 정하는 것이 좋습니다. 과수(사과·배·복숭아)는 노지 300평당 1통이 기본이며 하우스 단동 200평·연동 250평당 1통은 보조 기준, 150마리 기준으로 상담이 필요하며, 예상 금액은 통당 70,000원(배송비 포함)으로 먼저 계산합니다.</p>
 <a class="btn call locked" id="callBtn" href="tel:01057026009" aria-disabled="true" tabindex="-1">전화 상담 010-5702-6009</a></div></div>
 <script>
 var lastMsg='';
@@ -51,7 +51,7 @@ function updateHouseLabels(){
   document.getElementById('outdoorRow').style.display=crop==='fruit'?'flex':'none';
   document.getElementById('outdoorLabel').textContent=labelText(ruleFor(crop,'outdoor'));
   var diff=m.per-s.per;
-  if(crop==='fruit'){document.getElementById('houseNote').textContent='과수(사과·배·복숭아)는 하우스 단동 200평·하우스 연동 250평·노지 300평당 1통, 150마리 기준이라 상담이 필요합니다. 선택하신 형태가 상담 문구에 반영됩니다.';}
+  if(crop==='fruit'){document.getElementById('houseNote').textContent='과수(사과·배·복숭아)는 노지 300평당 1통이 기본이며 하우스 단동 200평·연동 250평당 1통은 보조 기준, 150마리 기준이라 상담이 필요합니다. 선택하신 형태가 상담 문구에 반영됩니다.';}
   else if(diff>0){document.getElementById('houseNote').textContent='연동은 중간에 걸리는 곳이 없어 비행거리가 늘어나, 단동 '+s.per+'평 → 연동 '+m.per+'평으로 '+diff+'평 더 수정 가능합니다.';}
   else{document.getElementById('houseNote').textContent='연동은 중간에 걸리는 곳이 없어 비행거리가 늘어납니다. 이 작물은 단동·연동 모두 '+s.per+'평당 1통 기준입니다.';}
 }

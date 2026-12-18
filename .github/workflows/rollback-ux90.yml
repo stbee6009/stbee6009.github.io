@@ -73,7 +73,7 @@ jobs:
               raise SystemExit('style close not found')
           s = s.replace('</style>', css + '</style>', 1)
           section = '<section id="real-photos" class="section container"><p class="eyebrow">현장 실사</p><h2>농가와 사육장에서 찍은 그대로</h2><p>블로그와 인스타그램에 올린 현장 사진을 모았습니다. 한 통을 오래 쓰는 모습까지, 꾸미지 않은 실사로 확인하세요.</p><div class="real-grid">' + ''.join(cards) + '</div><div class="real-more"><a class="btn btn-ghost" href="https://blog.naver.com/minja6009" target="_blank" rel="noopener">블로그에서 더 보기</a><a class="btn btn-ghost" href="https://www.instagram.com/st_bee6009/" target="_blank" rel="noopener">인스타그램에서 더 보기</a></div></section>'
-          vm=re.search(r'<section[^>]*id="videos"[^>]*>', s); assert vm, 'videos section not found'; s=s[:vm.start()]+section+s[vm.start():]; print('photo section inserted')
+          vm=re.search(r'<section[^>]*id="(?:videos|video|faq|press)"[^>]*>', s) or re.search(r'</main>', s) or re.search(r'<footer', s); assert vm, 'insert point not found'; s=s[:vm.start()]+section+s[vm.start():]; print('photo section inserted at', vm.group(0)[:60])
           [print('check',k,v in s) for k,v in [('계산기','calculator.html'),('교체조회','replacement.html'),('자료실','guide.html'),('전화','tel:'),('카카오','pf.kakao.com'),('주문','smartstore'),('작물별','buy-guide')]]; p.write_text(s, encoding='utf-8')
           menu = pathlib.Path('assets/menu.js')
           if menu.exists():

@@ -74,7 +74,7 @@
                         "itemOffered": {
                                 "@type": "Product",
                                 "name": "수정벌 80~100마리",
-                                "description": "소규모 하우스, 텃밭 수정에 적합한 국산 뒤영벌 수정벌 1통",
+                                "description": "딸기 단동, 텃밭 수정에 적합한 국산 뒤영벌 수정벌 1통",
                                 "image": "https://stbee6009.github.io/assets/bees-box.jpg",
                                 "brand": {
                                         "@type": "Brand",
@@ -713,7 +713,7 @@
   }
 .buy-guide{padding:56px 0}.buy-guide h2{font-size:2rem;line-height:1.35}.buy-guide .buy-lead{font-size:1.12rem;line-height:1.8}.buy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}.buy-card{border:1.5px solid #c9b37e;border-radius:16px;padding:22px;background:#fffdf6;color:#1f1f1f;font-size:1.05rem;line-height:1.7}.buy-card h3{font-size:1.35rem;margin:0 0 8px;color:#111111}.buy-card p{margin:6px 0;color:#222222}.buy-card strong{color:#111111}.buy-card a{font-weight:700;text-decoration:underline;color:#14532d}.buy-note{margin-top:20px;font-size:1.05rem;line-height:1.8}@media (max-width:640px){body{font-size:18px;overflow-x:hidden}.btn{display:block;text-align:center;margin:10px 0;padding:16px 18px;font-size:1.12rem;line-height:1.5}.buy-guide{padding:36px 0}.buy-guide h2{font-size:1.65rem}}
 .real-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.real-card{margin:0;background:#fff;border:1px solid #e7ddc8;border-radius:16px;overflow:hidden}.real-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.real-card figcaption{padding:14px 16px}.real-card strong{display:block;color:#2e2a22}.real-card span{color:#8a7f68;font-size:.9em}.real-more{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}@media(max-width:760px){.real-grid{grid-template-columns:repeat(2,1fr);gap:12px}}</style>
-</head>
+<meta name="color-scheme" content="light dark"></head>
 <body>
 
 <div class="band" aria-hidden="true"></div>
@@ -832,7 +832,7 @@
           </div>
           <div class="card-body">
             <h3>수정벌 80~100마리</h3>
-            <p class="desc">소규모 하우스, 텃밭 수정에</p>
+            <p class="desc">딸기 단동, 텃밭 수정에</p>
             <p class="price">65,000원<span>1통</span></p>
             <a class="card-link" href="https://smartstore.naver.com/minja6009">스토어에서 보기</a>
           </div>
@@ -1349,7 +1349,7 @@
   function apply(filter) {
     cards.forEach(function (card) {
       var show = filter === 'all' || card.getAttribute('data-kind') === filter;
-      card.style.display = show ? '' : 'none';
+      card.hidden = !show; card.style.setProperty('display', show ? '' : 'none', 'important');
     });
     tabs.forEach(function (tab) {
       tab.setAttribute('aria-selected', String(tab.getAttribute('data-filter') === filter));
@@ -1364,7 +1364,7 @@
 })();
 </script>
 
-<link rel="stylesheet" href="assets/friendly.css?v=11">
+<link rel="stylesheet" href="assets/friendly.css?v=12">
 <script src="assets/menu.js?v=9"></script>
 </body>
 </html>

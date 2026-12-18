@@ -52,3 +52,5 @@ document.querySelectorAll('h2,h3,p,span,strong').forEach(function(el){var t=el.t
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
+/* v8 중복 소개 문단(수정벌은 시설재배…) 2번째 삭제 */
+(function(){function run(){var seen=0;document.querySelectorAll('p').forEach(function(el){var t=el.textContent.replace(/\s+/g,' ').trim();if(t.indexOf('수정벌은 시설재배 작물의 꽃을')===0){seen++;if(seen>1)el.remove();}});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();

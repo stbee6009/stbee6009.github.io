@@ -41,3 +41,14 @@ document.querySelectorAll('.news-card').forEach(function(c){var h=c.querySelecto
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
+/* v7 UX90 패치: 실제 .cta에 가격바, 버튼명, 중복 소개·쇼츠 제목 삭제 */
+(function(){
+function run(){
+var cta=document.querySelector('.hero .cta');
+if(cta&&!document.querySelector('.hero-price')){var d=document.createElement('div');d.className='hero-price';d.innerHTML='<span><b>1통 65,000원부터</b> 80~100마리</span><span class="hp-sep">·</span><span>120마리 이상 <b>70,000원</b></span><span class="hp-sep">·</span><span>기준 <b>200평당 1통</b></span><span class="hp-sep">·</span><span>교체 <b>30일 권장 · 45일 긴급</b></span><a href="#products">가격·구성 보기</a>';cta.parentNode.insertBefore(d,cta);}
+if(cta)cta.querySelectorAll('a').forEach(function(a){var href=a.getAttribute('href')||'';if(href.indexOf('calculator')>-1)a.textContent='내 하우스 통수 계산';if(href.indexOf('#buy-guide')>-1)a.textContent='작물별 기준 보기';});
+var seenIntro=0;document.querySelectorAll('p').forEach(function(el){var t=el.textContent.replace(/\s+/g,' ').trim();if(t.indexOf('강한벌은 양봉과 작물 수정을')===0&&t.length<300){seenIntro++;if(seenIntro>1)el.remove();}});
+document.querySelectorAll('h2,h3,p,span,strong').forEach(function(el){var t=el.textContent.replace(/\s+/g,' ').trim();if(t.indexOf('새 쇼츠 4편')>-1&&t.length<90){var box=el;for(var i=0;i<3&&box.parentElement;i++){if(box.parentElement.textContent.replace(/\s+/g,' ').trim().length<120)box=box.parentElement;else break;}box.remove();}});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();

@@ -65,3 +65,8 @@ body::before,body::after{display:none!important}
 .gb-nav a.gb-call,.btn-primary,.btn-call,footer{background:#1E3A2A!important;border-color:#1E3A2A!important}
 .hero h1 em,.hero h1 strong{color:#A87408!important}
 .gb-bottom a.gb-b-call{background:#1E3A2A}.gb-bottom a.gb-b-order{background:#D99B16}
+/* 실사 사진 프레임 단순화, 모바일 GNB 한 줄 */
+.hero figure{background:none!important;border:none!important;border-radius:28px!important;overflow:visible!important;box-shadow:none!important}
+.hero figure img{border-radius:28px!important;filter:none!important;opacity:1!important;box-shadow:var(--gb-shadow)}
+.hero figcaption{color:var(--gb-sub)!important;background:none!important}
+@media(max-width:640px){.gb-top-in{gap:8px}.gb-brand img{width:70px;height:42px}.gb-brand b{font-size:19px}.gb-nav{grid-template-columns:repeat(4,1fr);gap:6px}.gb-nav a{font-size:13px;padding:10px 2px;white-space:nowrap}}

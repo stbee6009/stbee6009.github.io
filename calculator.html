@@ -23,7 +23,7 @@
 <a class="btn call locked" id="callBtn" href="tel:01057026009" aria-disabled="true" tabindex="-1">전화 상담 010-5702-6009</a></div></div>
 <script>
 var lastMsg='';
-var calculated=false;
+var calculated=false;var stale=false;
 var cropNames={strawberry:'딸기',cherry:'방울토마토',ripe:'완숙토마토',blueberry:'블루베리',fruit:'과수(사과·배·복숭아)',melon:'참외'};
 function houseVal(){return document.querySelector('input[name="house"]:checked').value;}
 function ruleFor(crop,house){
@@ -64,7 +64,7 @@ function setConsultLocked(locked,guide){
 function lockGuide(){return '🔒 먼저 작물·하우스 형태·면적을 입력하고 [계산하기]를 눌러 주세요. 계산이 끝나면 아래 상담 버튼이 열립니다.';}
 function invalidate(){
   updateHouseLabels();
-  if(calculated){
+  if(calculated||stale){stale=true;
     calculated=false;
     document.getElementById('result').innerHTML='<strong>입력 내용이 바뀌었습니다.</strong><br>옛 계산 결과로는 상담할 수 없습니다. <strong>[다시 계산하기]</strong>를 눌러 새 결과를 확인해 주세요.';
     setConsultLocked(true,'🔒 입력이 바뀌어 상담 버튼이 잠겼습니다. [다시 계산하기]를 눌러 주세요.');
@@ -76,7 +76,7 @@ function calc(){
   var r=rule();
   var area=parseFloat(document.getElementById('area').value);
   var hasCase=document.getElementById('case').checked;
-  if(!(area>0)){
+  if(!(area>0)){stale=false;
     calculated=false;
     document.getElementById('result').innerHTML='<strong>하우스 면적을 입력해 주세요.</strong><br>면적을 입력한 뒤 [계산하기]를 눌러 주세요.';
     setConsultLocked(true,lockGuide());
@@ -97,11 +97,11 @@ function calc(){
   lastMsg=lines.join(String.fromCharCode(10));
   document.getElementById('smsBtn').href='sms:01057026009?&body='+encodeURIComponent(lastMsg);
   var m=document.getElementById('msgBox');m.textContent=lastMsg;m.style.display='block';
-  calculated=true;
+  calculated=true;stale=false;
   setConsultLocked(false,'✅ 계산이 완료됐습니다. 아래 버튼으로 바로 상담하실 수 있습니다. 입력을 바꾸면 상담 버튼이 다시 잠기니 다시 계산해 주세요.');
   m.textContent=lastMsg;m.style.display='block';
 }
-function resetCalc(){
+function resetCalc(){stale=false;
   document.getElementById('crop').value='strawberry';
   document.querySelector('input[name="house"][value="single"]').checked=true;
   document.getElementById('area').value='';

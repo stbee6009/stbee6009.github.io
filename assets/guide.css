@@ -274,3 +274,19 @@ footer{margin-top:0;border-top:1px solid var(--line);padding:26px 0 30px;backgro
 @media (prefers-reduced-motion: reduce){
   *{transition:none !important;animation:none !important}
 }
+
+/* v2 제목·본문 대비·다크모드 보정 */
+:root{color-scheme:light dark}
+h1,h2{color:#173d2a!important}
+h3,h4{color:#241a08!important}
+.info-row,.info-row span,.info-row b,.info-row small,.map-note,.sec-sub{color:#2b2620!important}
+.info-row .k{color:#173d2a!important;font-weight:800!important}
+@media (prefers-color-scheme:dark){
+body{background:#141412!important;color:#edeae1!important}
+h1,h2,h3,h4{color:#fff8e7!important}
+p,li,td,th,summary{color:#e8e0cc!important}
+.card,details,table{background:#26241e!important;color:#fff8e7!important}
+a{color:#ffc24d!important}
+.info-row,.info-row span,.info-row b,.info-row small,.map-note,.sec-sub{color:#fff8e7!important}
+.info-row .k{color:#ffc24d!important}
+}

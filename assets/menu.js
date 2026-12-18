@@ -9,7 +9,7 @@
     +'<a class="gb-call" href="tel:010-5702-6009">📞 전화상담</a>'
     +'<a href="replacement.html">교체조회</a>'
     +'<a href="index.html#buy-guide">작물별 사용법</a>'
-    +'<a href="calculator.html">통수계산기</a>'
+    +'<a href="calculator.html">통수계산기</a><a href="guide.html">자료실</a>'
     +'</nav></div>';
   document.body.insertBefore(h,document.body.firstChild);
   // 실사 사진을 첫 화면에서 크게 보이게 정리 (기존 사진 재사용, 새 사진으로 교체 가능)
@@ -30,7 +30,7 @@ var seen={};document.querySelectorAll('link[href*="friendly.css"],script[src*="m
 var ctas=document.querySelector('.hero-ctas');
 if(ctas&&!document.querySelector('.hero-price')){var d=document.createElement('div');d.className='hero-price';d.innerHTML='<span><b>1통 65,000원부터</b> 80~100마리</span><span class="hp-sep">·</span><span>120마리 이상 <b>70,000원</b></span><span class="hp-sep">·</span><span>기준 <b>200평당 1통</b></span><span class="hp-sep">·</span><span>교체 <b>30일 권장 · 45일 긴급</b></span><a href="#products">가격·구성 보기</a>';ctas.parentNode.insertBefore(d,ctas);}
 document.querySelectorAll('.hero-ctas a').forEach(function(a){var t=a.textContent.replace(/\s+/g,' ').trim();if(t==='작물별 안내')a.textContent='작물별 기준 보기';if(t==='통수 계산기')a.textContent='내 하우스 통수 계산';});
-var reps=[[/한 통으로 약 45일, 보통 1\.5~2개월 주기로 교체합니다/g,'한 통은 구매 후 30일 교체 권장, 45일이 지나면 서둘러 교체합니다'],[/보통 1\.5~2개월 주기로 새 벌통으로 교체합니다/g,'구매 후 30일 교체 권장, 45일이 지나면 서둘러 새 벌통으로 교체합니다'],[/보통 1\.5~2개월마다 교체를 권합니다/g,'구매 후 30일 교체를 권하고, 45일이 지나면 서둘러 교체하세요'],[/약 45일 주기로 교체/g,'구매 후 30일 교체 권장 · 45일 긴급'],[/교체 주기 약 45일/g,'교체 주기 30일 권장 · 45일 긴급'],[/약 45일 교체/g,'30일 권장 · 45일 긴급 교체'],[/1\.5~2개월/g,'30일 권장 · 45일 긴급'],[/�/g,'']];
+var reps=[[/한 통으로 약 45일, 보통 1\.5~2개월 주기로 교체합니다/g,'한 통은 30~45일 오래 사용합니다'],[/보통 1\.5~2개월 주기로 새 벌통으로 교체합니다/g,'구매 후 30~45일 오래 사용, 45일이 지나면 서둘러 새 벌통으로 교체합니다'],[/보통 1\.5~2개월마다 교체를 권합니다/g,'구매 후 30일 교체를 권하고, 45일이 지나면 오래 사용하세요'],[/약 45일 주기로 교체/g,'구매 후 30~45일 오래 사용 · 45일 긴급'],[/교체 주기 약 45일/g,'교체 주기 30일 권장 · 45일 긴급'],[/약 45일 교체/g,'30일 권장 · 45일 긴급 교체'],[/1\.5~2개월/g,'30일 권장 · 45일 긴급'],[/�/g,'']];
 var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
 nodes.forEach(function(n){var v=n.nodeValue,o=v;reps.forEach(function(r){v=v.replace(r[0],r[1]);});if(v!==o)n.nodeValue=v;});
 var seenP={};document.querySelectorAll('p').forEach(function(p){var t=p.textContent.replace(/\s+/g,' ').trim();if(t.length>60){if(seenP[t])p.remove();else seenP[t]=1;}});

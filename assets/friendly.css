@@ -90,3 +90,8 @@ body::before,body::after{display:none!important}
 .news-card:hover,.news-card:focus-visible{border-color:#d9a92f!important;transform:translateY(-2px)}
 .news-card:focus-visible{outline:3px solid #2f7d4f;outline-offset:2px}
 @media(max-width:640px){.hero-price{font-size:15px;padding:12px 14px}.hero-price b{font-size:18px}.hero-ctas .btn{flex:1 1 44%}.news-card h3{font-size:18px!important}}
+/* v6b 깨진글자처럼 연한 강조·제목 대비 보정 */
+main strong,main b{color:#6b4700}
+.hero strong,.hero b{color:inherit}
+main h3{color:#241a08}
+footer strong,footer b{color:inherit}

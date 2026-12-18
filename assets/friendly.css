@@ -149,3 +149,35 @@ footer a{color:#ffd98a!important}
 
 
 
+
+/* v12 필터 숨김·제목/소개/언론/오시는길 대비·다크모드 보정 */
+:root{color-scheme:light dark}
+.news-card[hidden]{display:none!important}
+main h1,main h2{color:#173d2a!important}
+main h3,main h4{color:#241a08!important}
+.strength,.feature,.press-list li{background:#fff!important;color:#26312a!important}
+.strength h3,.feature-txt h3,.press-list h4{color:#173d2a!important}
+.strength p,.feature-txt p,.press-list li p,.press-lead,.sec-sub{color:#3d3830!important}
+.strength .n,.feature-txt .tag,.press-tag{color:#8a3324!important;border-color:#8a3324!important}
+.press h3{color:#8a3324!important}
+.info-row,.info-row span,.info-row b,.info-row small,.map-note{color:#2b2620!important}
+.info-row .k{color:#173d2a!important;font-weight:800!important}
+@media (prefers-color-scheme:dark){
+body{background:#141412!important;color:#edeae1!important}
+main section{background:#1b1a17!important}
+main h1,main h2,main h3,main h4{color:#fff8e7!important}
+main p,main li,main td,main th,main summary{color:#e8e0cc!important}
+.card,details,.strength,.feature,.product,.guide-card,.news-card,.press-list li,.archive-card,.post-card,table{background:#26241e!important;color:#fff8e7!important}
+.strength p,.feature-txt p,.press-list li p,.press-lead,.sec-sub,.news-card p,.guide-card p,.product p{color:#e8e0cc!important}
+.strength .n,.feature-txt .tag,.press-tag,.press h3{color:#ffc24d!important;border-color:#ffc24d!important}
+.info-row,.info-row span,.info-row b,.info-row small,.map-note{color:#fff8e7!important}
+.info-row .k{color:#ffc24d!important}
+main a:not(.btn){color:#ffc24d!important}
+.tab{background:#26241e!important;color:#fff8e7!important;border-color:#8a7a52!important}
+.tab[aria-selected="true"]{background:#ffc24d!important;color:#241a08!important}
+.gb-top{background:rgba(20,20,18,.96)!important}
+.gb-brand,.gb-brand b{color:#fff8e7!important}
+.gb-brand span{color:#e8e0cc!important}
+.gb-nav a{background:#26241e!important;color:#fff8e7!important;border-color:#8a7a52!important}
+input,select,textarea{background:#26241e!important;color:#fff8e7!important}
+}

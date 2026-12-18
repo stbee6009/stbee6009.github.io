@@ -1,61 +1,115 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>수정벌 통수 계산기 | 강한벌 국산 뒤영벌</title>
-<meta name="description" content="딸기·토마토·블루베리·과수·참외 수정벌 필요 통수 계산기. 강한벌 국산 뒤영벌 010-5702-6009">
+<meta name="description" content="딸기·토마토·블루베리·과수·참외 수정벌 필요 통수 계산기. 표시 금액은 배송비 포함. 강한벌 국산 뒤영벌 010-5702-6009">
 <link rel="canonical" href="https://stbee6009.github.io/calculator.html">
-<style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#f4f7f2;color:#1c2b1f;line-height:1.55}.wrap{max-width:680px;margin:0 auto;padding:28px 18px 56px}h1{font-size:32px;margin:10px 0 8px}.sub{color:#4c5b4f;margin:0 0 24px}.card{background:#fff;border:1px solid #dce6da;border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(31,64,36,.08)}label{display:block;font-weight:800;margin:16px 0 7px}select,input[type=number]{width:100%;font-size:18px;padding:13px;border:1px solid #b9c9ba;border-radius:10px;background:#fff}.check{display:flex;gap:10px;align-items:center;font-size:17px}.check input{width:22px;height:22px}.house{margin:14px 0 4px;padding:12px 14px;border:1px solid #cfe3d2;border-radius:12px;background:#f7fbf7}.houseTitle{font-weight:800}.house .check{margin:9px 0 0;font-size:16px}button{cursor:pointer}.main{width:100%;margin-top:22px;padding:16px;border:0;border-radius:12px;background:#237a35;color:#fff;font-size:20px;font-weight:900}.result{margin-top:20px;padding:18px;border-radius:12px;background:#eef7ee;font-size:20px}.result strong{color:#17642a}.consult{display:none;margin-top:20px;padding-top:18px;border-top:1px solid #e1e9e1}.btn{display:block;text-align:center;text-decoration:none;padding:15px;border-radius:12px;font-size:18px;font-weight:900;margin-top:10px;width:100%;border:0}.sms{background:#237a35;color:#fff}.kakao{background:#fee500;color:#191919}.copy{background:#eef2ee;color:#1c2b1f}.call{background:#fff;border:2px solid #237a35;color:#17642a}.msg{white-space:pre-wrap;background:#f7f9f7;border:1px solid #dfe8df;border-radius:12px;padding:14px;margin-top:14px}.note{color:#5a6a5c;font-size:14px}a{color:#17642a}</style></head>
-<body><div class="wrap"><p><a href="./">← 강한벌 홈으로</a></p><h1>수정벌 통수 계산기</h1><p class="sub">작물과 하우스 면적을 입력하면 필요한 수정벌 통수와 예상 금액을 계산합니다.</p><div class="card">
-<label for="crop">작물</label><select id="crop" onchange="syncCrop()"><option value="strawberry">딸기</option><option value="cherry">방울토마토</option><option value="ripe">완숙토마토</option><option value="blueberry">블루베리</option><option value="fruit">과수</option><option value="melon">참외</option></select>
-<div class="house" id="houseBox"><div class="houseTitle">딸기 하우스 형태</div><label class="check"><input type="radio" name="house" value="single" checked>단동 (200평당 1통 · 통당 65,000원)</label><label class="check"><input type="radio" name="house" value="multi">연동 (250평당 1통 · 통당 70,000원)</label></div>
+<style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#f4f7f2;color:#1c2b1f;line-height:1.55}.wrap{max-width:640px;margin:0 auto;padding:24px 16px 48px}a{color:#1f7a34}h1{font-size:30px;margin:8px 0}.sub{color:#445;margin:0 0 18px}.card{background:#fff;border-radius:18px;padding:24px;box-shadow:0 4px 20px rgba(0,0,0,.07)}label{display:block;font-weight:700;margin:18px 0 8px}select,input[type=number]{width:100%;padding:14px;border:1px solid #ccd6cc;border-radius:12px;font-size:16px;background:#fff}.house{background:#eef6ee;border:1px solid #cfe3cf;border-radius:14px;padding:14px;margin-top:14px}.houseTitle{font-weight:800;margin-bottom:6px}.check{display:flex;gap:10px;align-items:center;padding:9px 0;margin:0;font-weight:600;cursor:pointer}.check input{width:20px;height:20px;flex:none}.priceBox{background:#fff7e0;border:1px solid #ecd28a;border-radius:14px;padding:14px 16px;margin-top:18px}.priceBox strong{display:block;margin-bottom:6px}.priceBox ul{margin:0;padding-left:20px}.priceBox li{margin:4px 0}.main{width:100%;margin-top:20px;padding:16px;background:#1f7a34;color:#fff;border:0;border-radius:14px;font-size:18px;font-weight:800;cursor:pointer}.actions{display:flex;gap:10px;margin-top:10px}.subBtn{flex:1;padding:14px;border-radius:14px;border:2px solid #1f7a34;background:#fff;color:#1f7a34;font-size:16px;font-weight:800;cursor:pointer}.result{margin-top:16px;background:#e8f3e8;border-radius:14px;padding:16px;font-size:17px}.consult{margin-top:18px;border-top:1px solid #e2e8e2;padding-top:6px}.guide{background:#fff7e0;border:1px solid #ecd28a;border-radius:12px;padding:12px 14px;font-weight:700}.btn{display:block;width:100%;text-align:center;padding:15px;border-radius:14px;margin-top:12px;text-decoration:none;font-weight:800;font-size:16px;cursor:pointer}.sms{background:#1f7a34;color:#fff}.kakao{background:#fee500;color:#191919}.copy{background:#fff;border:2px solid #1f7a34;color:#1f7a34}.call{background:#fff;border:2px solid #1f7a34;color:#1f7a34}.locked{opacity:.45;pointer-events:none;filter:grayscale(.5)}button:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.5)}.msg{display:none;white-space:pre-wrap;background:#f7f7f2;padding:14px;border-radius:12px;margin-top:12px;font-size:14px}.note{color:#555;font-size:14px}</style></head>
+<body><div class="wrap"><p><a href="./">← 강한벌 홈으로</a></p><h1>수정벌 통수 계산기</h1><p class="sub">작물, 하우스 형태(단동·연동), 면적을 입력하면 필요한 수정벌 통수와 예상 금액을 계산합니다. <strong>표시 금액은 모두 배송비 포함입니다.</strong></p><div class="card">
+<div class="priceBox"><strong>🐝 벌수에 따른 가격 차이 (배송비 포함)</strong><ul><li><strong>딸기 단동만:</strong> 80~100마리 · 통당 <strong>65,000원</strong></li><li><strong>딸기 연동·완숙토마토·방울토마토·블루베리·참외:</strong> 120마리 이상 · 통당 <strong>70,000원</strong></li><li><strong>과수:</strong> 150마리 기준 상담 필요 · 예상 금액은 통당 70,000원으로 먼저 계산</li><li>65,000원과 70,000원의 <strong>5,000원 차이는 벌수 차이</strong>입니다. 케이스는 +10,000원/통입니다.</li></ul></div>
+<label for="crop">작물</label><select id="crop"><option value="strawberry">딸기</option><option value="cherry">방울토마토</option><option value="ripe">완숙토마토</option><option value="blueberry">블루베리</option><option value="fruit">과수</option><option value="melon">참외</option></select>
+<div class="house" id="houseBox"><div class="houseTitle" id="houseTitle">하우스 형태 (모든 작물 선택)</div><label class="check"><input type="radio" name="house" value="single" checked><span id="singleLabel">단동</span></label><label class="check"><input type="radio" name="house" value="multi"><span id="multiLabel">연동</span></label></div>
 <label for="area">하우스 면적 (평)</label><input id="area" type="number" inputmode="decimal" min="1" placeholder="예: 600">
 <label class="check"><input id="case" type="checkbox">케이스 포함 (+10,000원/통)</label>
-<button type="button" class="main" onclick="calc()">계산하기</button><div class="result" id="result">작물과 면적을 입력해 주세요.</div>
-<div class="consult" id="consult"><p><strong>계산 내용으로 바로 상담하기</strong></p>
-<a class="btn sms" id="smsBtn" href="#">이 내용으로 문자 보내기</a>
-<a class="btn kakao" href="https://pf.kakao.com/_Qxnxgjn/chat" target="_blank" rel="noopener">카카오톡 채널로 상담하기</a>
-<button class="btn copy" type="button" onclick="copyMsg()">상담 내용 복사하기</button>
+<button type="button" class="main" onclick="calc()">계산하기</button>
+<div class="actions"><button type="button" class="subBtn" onclick="calc()">↻ 다시 계산하기</button><button type="button" class="subBtn" onclick="resetCalc()">↺ 새로고침 (초기화)</button></div>
+<div class="result" id="result">작물, 하우스 형태와 면적을 입력한 뒤 <strong>[계산하기]</strong>를 눌러 주세요.</div>
+<div class="consult" id="consult"><p><strong>계산 내용으로 바로 상담하기</strong></p><p class="guide" id="consultGuide">🔒 먼저 작물·하우스 형태·면적을 입력하고 [계산하기]를 눌러 주세요. 계산이 끝나면 아래 상담 버튼이 열립니다.</p>
+<a class="btn sms locked" id="smsBtn" href="#" aria-disabled="true" tabindex="-1">이 내용으로 문자 보내기</a>
+<a class="btn kakao locked" id="kakaoBtn" href="https://pf.kakao.com/_Qxnxgjn/chat" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1">카카오톡 채널로 상담하기</a>
+<button class="btn copy" id="copyBtn" type="button" onclick="copyMsg()" disabled>상담 내용 복사하기</button>
 <div class="msg" id="msgBox"></div>
 <p class="note">문자 버튼을 누르면 계산 내용이 문자에 자동으로 들어갑니다. 카카오톡은 상담 내용을 복사한 뒤 채널 채팅에 붙여넣어 주세요.</p></div>
-<p>위 통수는 기본 기준입니다. 하우스 구조, 꽃의 양, 날씨에 따라 달라질 수 있어 정확한 수량은 상담 후 정하는 것이 좋습니다. 과수는 150마리 기준으로 상담이 필요하며, 예상 금액은 통당 70,000원으로 먼저 계산합니다.</p>
-<a class="btn call" href="tel:01057026009">전화 상담 010-5702-6009</a></div></div>
+<p>위 통수는 기본 기준입니다. 하우스 구조, 꽃의 양, 날씨에 따라 달라질 수 있어 정확한 수량은 상담 후 정하는 것이 좋습니다. 과수는 150마리 기준으로 상담이 필요하며, 예상 금액은 통당 70,000원(배송비 포함)으로 먼저 계산합니다.</p>
+<a class="btn call locked" id="callBtn" href="tel:01057026009" aria-disabled="true" tabindex="-1">전화 상담 010-5702-6009</a></div></div>
 <script>
 var lastMsg='';
-function syncCrop(){
-  document.getElementById('houseBox').style.display=document.getElementById('crop').value==='strawberry'?'block':'none';
+var calculated=false;
+var cropNames={strawberry:'딸기',cherry:'방울토마토',ripe:'완숙토마토',blueberry:'블루베리',fruit:'과수',melon:'참외'};
+function houseVal(){return document.querySelector('input[name="house"]:checked').value;}
+function ruleFor(crop,house){
+  var houseName=house==='multi'?'연동':'단동';
+  var base={crop:crop,house:house,houseName:houseName,cropName:cropNames[crop],name:cropNames[crop]+' ('+houseName+')',consult:false};
+  if(crop==='strawberry'&&house==='single'){base.per=200;base.price=65000;base.bees='80~100마리';return base;}
+  if(crop==='strawberry'){base.per=250;base.price=70000;base.bees='120마리 이상';return base;}
+  if(crop==='ripe'){base.per=house==='multi'?400:300;base.price=70000;base.bees='120마리 이상';return base;}
+  if(crop==='cherry'||crop==='blueberry'){base.per=house==='multi'?250:200;base.price=70000;base.bees='120마리 이상';return base;}
+  if(crop==='fruit'){base.per=200;base.price=70000;base.bees='150마리 기준';base.consult=true;return base;}
+  base.per=200;base.price=70000;base.bees='120마리 이상';return base;
 }
-function rule(){
+function rule(){return ruleFor(document.getElementById('crop').value,houseVal());}
+function labelText(r){return r.houseName+' ('+r.per+'평당 1통 · '+r.bees+(r.consult?' 상담':'')+' · 통당 '+r.price.toLocaleString()+'원, 배송비 포함)';}
+function updateHouseLabels(){
   var crop=document.getElementById('crop').value;
-  if(crop==='strawberry'){
-    var house=document.querySelector('input[name="house"]:checked').value;
-    if(house==='multi')return{name:'딸기 (연동)',per:250,price:70000,bees:'120마리 이상',consult:false};
-    return{name:'딸기 (단동)',per:200,price:65000,bees:'80~100마리',consult:false};
+  document.getElementById('houseTitle').textContent=cropNames[crop]+' 하우스 형태 (모든 작물 선택)';
+  document.getElementById('singleLabel').textContent=labelText(ruleFor(crop,'single'));
+  document.getElementById('multiLabel').textContent=labelText(ruleFor(crop,'multi'));
+}
+function setConsultLocked(locked,guide){
+  ['smsBtn','kakaoBtn','callBtn'].forEach(function(id){var el=document.getElementById(id);el.classList.toggle('locked',locked);el.setAttribute('aria-disabled',locked?'true':'false');el.tabIndex=locked?-1:0;});
+  document.getElementById('copyBtn').disabled=locked;
+  document.getElementById('consultGuide').textContent=guide;
+  if(locked){lastMsg='';document.getElementById('smsBtn').href='#';var m=document.getElementById('msgBox');m.textContent='';m.style.display='none';}
+}
+function lockGuide(){return '🔒 먼저 작물·하우스 형태·면적을 입력하고 [계산하기]를 눌러 주세요. 계산이 끝나면 아래 상담 버튼이 열립니다.';}
+function invalidate(){
+  updateHouseLabels();
+  if(calculated){
+    calculated=false;
+    document.getElementById('result').innerHTML='<strong>입력 내용이 바뀌었습니다.</strong><br>옛 계산 결과로는 상담할 수 없습니다. <strong>[다시 계산하기]</strong>를 눌러 새 결과를 확인해 주세요.';
+    setConsultLocked(true,'🔒 입력이 바뀌어 상담 버튼이 잠겼습니다. [다시 계산하기]를 눌러 주세요.');
+  }else{
+    setConsultLocked(true,lockGuide());
   }
-  if(crop==='ripe')return{name:'완숙토마토',per:300,price:70000,bees:'120마리 이상',consult:false};
-  if(crop==='fruit')return{name:'과수',per:200,price:70000,bees:'150마리',consult:true};
-  var names={cherry:'방울토마토',blueberry:'블루베리',melon:'참외'};
-  return{name:names[crop],per:200,price:70000,bees:'120마리 이상',consult:false};
 }
 function calc(){
   var r=rule();
   var area=parseFloat(document.getElementById('area').value);
   var hasCase=document.getElementById('case').checked;
-  if(!(area>0)){alert('하우스 면적을 입력해 주세요.');return;}
+  if(!(area>0)){
+    calculated=false;
+    document.getElementById('result').innerHTML='<strong>하우스 면적을 입력해 주세요.</strong><br>면적을 입력한 뒤 [계산하기]를 눌러 주세요.';
+    setConsultLocked(true,lockGuide());
+    document.getElementById('area').focus();
+    return;
+  }
   var count=Math.max(1,Math.ceil(area/r.per));
   var unit=r.price+(hasCase?10000:0);
   var total=count*unit;
-  var detail=r.per+'평당 1통 기준 · 통당 '+r.price.toLocaleString()+'원 ('+r.bees+')'+(hasCase?' · 케이스 포함 (+10,000원)':'');
-  document.getElementById('result').innerHTML='필요한 수정벌 <strong>'+count+'통</strong><br>예상 금액 <strong>'+total.toLocaleString()+'원</strong><br><small>'+detail+'</small>'+(r.consult?'<br><strong>과수는 150마리 기준이며 상담이 필요합니다. 예상 금액은 통당 70,000원으로 먼저 계산했습니다.</strong>':'');
-  var lines=['수정벌 상담 문의','작물: '+r.name,'면적: '+area+'평','필요한 통수: '+count+'통','기준: '+detail,'예상 금액: '+total.toLocaleString()+'원'];
+  var detail=r.per+'평당 1통 기준 · 통당 '+r.price.toLocaleString()+'원 ('+r.bees+')'+(hasCase?' · 케이스 포함 (+10,000원/통)':'');
+  var diffNote;
+  if(r.crop==='strawberry'&&r.house==='single'){diffNote='딸기 단동만 80~100마리라 통당 65,000원입니다. 딸기 연동·타 작물(120마리 이상)은 통당 70,000원으로, 5,000원 차이는 벌수 차이입니다.';}
+  else if(r.consult){diffNote='과수는 150마리 기준으로 상담이 필요합니다. 예상 금액은 통당 70,000원으로 먼저 계산했습니다.';}
+  else{diffNote='120마리 이상이라 통당 70,000원입니다. (딸기 단동 80~100마리만 65,000원 — 5,000원 차이는 벌수 차이입니다.)';}
+  document.getElementById('result').innerHTML='필요한 수정벌 <strong>'+count+'통</strong><br>예상 금액 <strong>'+total.toLocaleString()+'원 (배송비 포함)</strong><br><small>'+r.name+' · '+detail+' · 배송비 포함<br>'+diffNote+'</small>';
+  var lines=['수정벌 상담 문의','작물: '+r.name,'면적: '+area+'평','필요한 통수: '+count+'통','기준: '+detail,'예상 금액: '+total.toLocaleString()+'원 (배송비 포함)'];
   if(r.consult)lines.push('과수는 150마리 기준이라 상담이 필요합니다.');
   lastMsg=lines.join(String.fromCharCode(10));
   document.getElementById('smsBtn').href='sms:01057026009?&body='+encodeURIComponent(lastMsg);
-  document.getElementById('consult').style.display='block';
-  document.getElementById('msgBox').textContent=lastMsg;
+  var m=document.getElementById('msgBox');m.textContent=lastMsg;m.style.display='block';
+  calculated=true;
+  setConsultLocked(false,'✅ 계산이 완료됐습니다. 아래 버튼으로 바로 상담하실 수 있습니다. 입력을 바꾸면 상담 버튼이 다시 잠기니 다시 계산해 주세요.');
+  m.textContent=lastMsg;m.style.display='block';
+}
+function resetCalc(){
+  document.getElementById('crop').value='strawberry';
+  document.querySelector('input[name="house"][value="single"]').checked=true;
+  document.getElementById('area').value='';
+  document.getElementById('case').checked=false;
+  calculated=false;
+  updateHouseLabels();
+  document.getElementById('result').innerHTML='작물, 하우스 형태와 면적을 입력한 뒤 <strong>[계산하기]</strong>를 눌러 주세요.';
+  setConsultLocked(true,lockGuide());
+  window.scrollTo(0,0);
 }
 function copyMsg(){
-  if(!lastMsg)return;
+  if(!lastMsg){alert('먼저 [계산하기]를 눌러 주세요.');return;}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastMsg).then(function(){alert('상담 내용을 복사했습니다.');});}
   else{var t=document.createElement('textarea');t.value=lastMsg;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);alert('상담 내용을 복사했습니다.');}
 }
-syncCrop();
+document.getElementById('crop').addEventListener('change',invalidate);
+document.querySelectorAll('input[name="house"]').forEach(function(el){el.addEventListener('change',invalidate);});
+document.getElementById('area').addEventListener('input',invalidate);
+document.getElementById('case').addEventListener('change',invalidate);
+updateHouseLabels();
+setConsultLocked(true,lockGuide());
 </script></body></html>

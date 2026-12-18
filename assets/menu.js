@@ -21,3 +21,5 @@
     hero.appendChild(fig);
   }
 })();
+// 모바일 하단 바: 전화 · 카카오 · 주문
+(function(){if(document.querySelector('.gb-bottom'))return;var b=document.createElement('nav');b.className='gb-bottom';b.setAttribute('aria-label','빠른 상담');b.innerHTML='<a class="gb-b-call" href="tel:010-5702-6009">📞 전화상담</a><a class="gb-b-kakao" href="https://pf.kakao.com/_rbxfDX/chat" target="_blank" rel="noopener">카카오상담</a><a class="gb-b-order" href="index.html#order">주문하기</a>';document.body.appendChild(b);})();

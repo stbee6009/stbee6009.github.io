@@ -594,10 +594,13 @@
   .info .v small{display:block;color:var(--ink-faint);font-size:.78rem;font-weight:400;margin-top:3px}
   .chan{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
   .chan a{
+    position:relative;z-index:2;pointer-events:auto!important;cursor:pointer;touch-action:manipulation;
     display:flex;flex-direction:column;gap:4px;
     text-decoration:none;border:1px solid var(--line);border-radius:4px;
     padding:14px 15px;background:var(--card);min-width:0;
   }
+  .chan>a>*,.news-card>*{pointer-events:none}
+  .news-card,.visit-links>a{position:relative;z-index:2;pointer-events:auto!important;cursor:pointer}
   .chan a strong{font-family:"Hahmlet",serif;font-size:.95rem;color:var(--ink)}
   .chan a span{font-size:.76rem;color:var(--ink-faint);overflow-wrap:anywhere}
   .chan a .go{font-family:"Hahmlet",serif;font-size:.76rem;color:var(--cheong);margin-top:2px}

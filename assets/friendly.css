@@ -60,3 +60,8 @@ footer{background:#1F3A2E!important}
 body::before,body::after{display:none!important}
 .eyebrow{background:#FFF3D6!important;color:#8A5E06!important;border:1px solid #F0D9A0!important;border-radius:999px!important;padding:6px 14px!important;font-weight:800}
 @media(max-width:640px){.gb-brand img{width:78px;height:46px}}
+/* 새 JSON: 농업 무드·실사 중심·심플, 그린 #1E3A2A 앰버 #D99B16, AI 일러스트 사용 안 함 */
+:root{--gb-ink:#1E3A2A;--gb-green:#1E3A2A;--gb-green-d:#14291D;--gb-honey:#D99B16}
+.gb-nav a.gb-call,.btn-primary,.btn-call,footer{background:#1E3A2A!important;border-color:#1E3A2A!important}
+.hero h1 em,.hero h1 strong{color:#A87408!important}
+.gb-bottom a.gb-b-call{background:#1E3A2A}.gb-bottom a.gb-b-order{background:#D99B16}

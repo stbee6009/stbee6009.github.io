@@ -23,3 +23,21 @@
 })();
 // 모바일 하단 바: 전화 · 카카오 · 주문
 (function(){if(document.querySelector('.gb-bottom'))return;var b=document.createElement('nav');b.className='gb-bottom';b.setAttribute('aria-label','빠른 상담');b.innerHTML='<a class="gb-b-call" href="tel:010-5702-6009">📞 전화상담</a><a class="gb-b-kakao" href="https://pf.kakao.com/_rbxfDX/chat" target="_blank" rel="noopener">카카오상담</a><a class="gb-b-order" href="index.html#order">주문하기</a>';document.body.appendChild(b);})();
+/* v6 UX90: 첫화면 가격·기준, 중복 삭제, 깨진글자, 교체주기 30/45 통일, 채널소식 카드 */
+(function(){
+function run(){
+var seen={};document.querySelectorAll('link[href*="friendly.css"],script[src*="menu.js"]').forEach(function(el){var k=el.tagName;if(seen[k])el.remove();seen[k]=1;});
+var ctas=document.querySelector('.hero-ctas');
+if(ctas&&!document.querySelector('.hero-price')){var d=document.createElement('div');d.className='hero-price';d.innerHTML='<span><b>1통 65,000원부터</b> 80~100마리</span><span class="hp-sep">·</span><span>120마리 이상 <b>70,000원</b></span><span class="hp-sep">·</span><span>기준 <b>200평당 1통</b></span><span class="hp-sep">·</span><span>교체 <b>30일 권장 · 45일 긴급</b></span><a href="#products">가격·구성 보기</a>';ctas.parentNode.insertBefore(d,ctas);}
+document.querySelectorAll('.hero-ctas a').forEach(function(a){var t=a.textContent.replace(/\s+/g,' ').trim();if(t==='작물별 안내')a.textContent='작물별 기준 보기';if(t==='통수 계산기')a.textContent='내 하우스 통수 계산';});
+var reps=[[/한 통으로 약 45일, 보통 1\.5~2개월 주기로 교체합니다/g,'한 통은 구매 후 30일 교체 권장, 45일이 지나면 서둘러 교체합니다'],[/보통 1\.5~2개월 주기로 새 벌통으로 교체합니다/g,'구매 후 30일 교체 권장, 45일이 지나면 서둘러 새 벌통으로 교체합니다'],[/보통 1\.5~2개월마다 교체를 권합니다/g,'구매 후 30일 교체를 권하고, 45일이 지나면 서둘러 교체하세요'],[/약 45일 주기로 교체/g,'구매 후 30일 교체 권장 · 45일 긴급'],[/교체 주기 약 45일/g,'교체 주기 30일 권장 · 45일 긴급'],[/약 45일 교체/g,'30일 권장 · 45일 긴급 교체'],[/1\.5~2개월/g,'30일 권장 · 45일 긴급'],[/�/g,'']];
+var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+nodes.forEach(function(n){var v=n.nodeValue,o=v;reps.forEach(function(r){v=v.replace(r[0],r[1]);});if(v!==o)n.nodeValue=v;});
+var seenP={};document.querySelectorAll('p').forEach(function(p){var t=p.textContent.replace(/\s+/g,' ').trim();if(t.length>60){if(seenP[t])p.remove();else seenP[t]=1;}});
+var newsHrefs={};document.querySelectorAll('.news-card').forEach(function(c){newsHrefs[c.href]=1;});
+document.querySelectorAll('a').forEach(function(a){if(!a.classList.contains('news-card')&&newsHrefs[a.href]&&a.textContent.indexOf('유튜브 쇼츠 보기')>-1)a.remove();});
+document.querySelectorAll('h2,h3,p,div,span').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('새 쇼츠 4편')>-1)el.remove();});
+document.querySelectorAll('.news-card').forEach(function(c){var h=c.querySelector('h3');if(h)c.setAttribute('aria-label',h.textContent.trim()+' 보러 가기');var o=c.querySelector('.open');if(o)o.textContent='보러 가기 →';});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();

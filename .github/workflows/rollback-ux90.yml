@@ -25,7 +25,7 @@ jobs:
                   return
               s = s.replace(old, new)
               print('replaced:', old[:50])
-          import re; m=re.search(r'<a[^>]*href="calculator\.html"[^>]*>.*?</a>', s); assert m, 'calculator link not found'; cls=re.search(r'class="([^"]*)"', m.group(0)); s=s[:m.end()]+' <a class="'+(cls.group(1) if cls else 'btn')+'" href="guide.html">자료실</a>'+s[m.end():]; print('guide link inserted after', m.group(0)[:80])
+          import re; m=re.search(r'<a[^>]*href="calculator\.html"[^>]*>.*?</a>', s); assert m, 'calculator link not found'; cls=re.search(r'class="([^"]*)"', m.group(0)); c=cls.group(1) if cls else 'btn'; extra=' <a class="'+c+'" href="guide.html">자료실</a>'; extra+='' if 'replacement.html' in s else ' <a class="'+c+'" href="replacement.html">교체조회</a>'; extra+='' if 'pf.kakao.com' in s else ' <a class="'+c+'" href="https://pf.kakao.com/_rbxfDX/chat" target="_blank" rel="noopener">카카오 상담</a>'; s=s[:m.end()]+extra+s[m.end():]; print('guide/replacement/kakao ensured')
           rep('약 30일 권장 · 최대 45일', '한 통을 30~45일, 오래 사용')
           rep('교체 시기는 언제인가요?', '한 통을 얼마나 오래 쓸 수 있나요?')
           rep('보통 1.5~2개월마다 교체를 권합니다.', '한 통으로 보통 1.5~2개월가량 오래 씁니다.')
@@ -54,7 +54,7 @@ jobs:
                       req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0', 'Referer': 'https://blog.naver.com/minja6009'})
                       with urllib.request.urlopen(req, timeout=30) as r:
                           data = r.read()
-                      if len(data) > 8000 and data[:2] == b'\\xff\\xd8':
+                      print('downloaded', name, len(data), data[:12]); ok = len(data) > 3000 and (data[:2] == bytes([255,216]) or data[:4] == bytes([137,80,78,71]) or data[:4] == b'RIFF')                       if ok:
                           break
                       data = None
                   except Exception as e:
@@ -74,11 +74,11 @@ jobs:
           s = s.replace('</style>', css + '</style>', 1)
           section = '<section id="real-photos" class="section container"><p class="eyebrow">현장 실사</p><h2>농가와 사육장에서 찍은 그대로</h2><p>블로그와 인스타그램에 올린 현장 사진을 모았습니다. 한 통을 오래 쓰는 모습까지, 꾸미지 않은 실사로 확인하세요.</p><div class="real-grid">' + ''.join(cards) + '</div><div class="real-more"><a class="btn btn-ghost" href="https://blog.naver.com/minja6009" target="_blank" rel="noopener">블로그에서 더 보기</a><a class="btn btn-ghost" href="https://www.instagram.com/st_bee6009/" target="_blank" rel="noopener">인스타그램에서 더 보기</a></div></section>'
           vm=re.search(r'<section[^>]*id="videos"[^>]*>', s); assert vm, 'videos section not found'; s=s[:vm.start()]+section+s[vm.start():]; print('photo section inserted')
-          p.write_text(s, encoding='utf-8')
+          [print('check',k,v in s) for k,v in [('계산기','calculator.html'),('교체조회','replacement.html'),('자료실','guide.html'),('전화','tel:'),('카카오','pf.kakao.com'),('주문','smartstore'),('작물별','buy-guide')]]; p.write_text(s, encoding='utf-8')
           menu = pathlib.Path('assets/menu.js')
           if menu.exists():
               m = menu.read_text(encoding='utf-8')
-              menu.write_text(m.replace('교체조회', '사용 기간'), encoding='utf-8')
+              m=m.replace('구매 후 30일 교체 권장, 45일이 지나면 서둘러 교체합니다','30~45일 오래 사용합니다').replace('서둘러 교체','오래 사용').replace('30일 교체 권장','30~45일 오래 사용'); m=m if 'guide.html' in m else m.replace('통수계산기</a>','통수계산기</a><a href="guide.html">자료실</a>'); menu.write_text(m, encoding='utf-8'); print('menu check', 'guide.html' in m, '교체조회' in m, 'pf.kakao.com' in m)
           print('done')
           PY
           rm .github/workflows/rollback-ux90.yml

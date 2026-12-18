@@ -4,10 +4,10 @@
 <meta name="description" content="딸기·토마토·블루베리·과수·참외 수정벌 필요 통수 계산기. 표시 금액은 배송비 포함. 강한벌 국산 뒤영벌 010-5702-6009">
 <link rel="canonical" href="https://stbee6009.github.io/calculator.html">
 <style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#f4f7f2;color:#1c2b1f;line-height:1.55}.wrap{max-width:640px;margin:0 auto;padding:24px 16px 48px}a{color:#1f7a34}h1{font-size:30px;margin:8px 0}.sub{color:#445;margin:0 0 18px}.card{background:#fff;border-radius:18px;padding:24px;box-shadow:0 4px 20px rgba(0,0,0,.07)}label{display:block;font-weight:700;margin:18px 0 8px}select,input[type=number]{width:100%;padding:14px;border:1px solid #ccd6cc;border-radius:12px;font-size:16px;background:#fff}.house{background:#eef6ee;border:1px solid #cfe3cf;border-radius:14px;padding:14px;margin-top:14px}.houseTitle{font-weight:800;margin-bottom:6px}.houseNote{margin:8px 0 2px;color:#33502f;font-size:14px}.check{display:flex;gap:10px;align-items:center;padding:9px 0;margin:0;font-weight:600;cursor:pointer}.check input{width:20px;height:20px;flex:none}.priceBox{background:#fff7e0;border:1px solid #ecd28a;border-radius:14px;padding:14px 16px;margin-top:18px}.priceBox strong{display:block;margin-bottom:6px}.priceBox ul{margin:0;padding-left:20px}.priceBox li{margin:4px 0}.main{width:100%;margin-top:20px;padding:16px;background:#1f7a34;color:#fff;border:0;border-radius:14px;font-size:18px;font-weight:800;cursor:pointer}.actions{display:flex;gap:10px;margin-top:10px}.subBtn{flex:1;padding:14px;border-radius:14px;border:2px solid #1f7a34;background:#fff;color:#1f7a34;font-size:16px;font-weight:800;cursor:pointer}.result{margin-top:16px;background:#e8f3e8;border-radius:14px;padding:16px;font-size:17px}.consult{margin-top:18px;border-top:1px solid #e2e8e2;padding-top:6px}.guide{background:#fff7e0;border:1px solid #ecd28a;border-radius:12px;padding:12px 14px;font-weight:700}.btn{display:block;width:100%;text-align:center;padding:15px;border-radius:14px;margin-top:12px;text-decoration:none;font-weight:800;font-size:16px;cursor:pointer}.sms{background:#1f7a34;color:#fff}.kakao{background:#fee500;color:#191919}.copy{background:#fff;border:2px solid #1f7a34;color:#1f7a34}.call{background:#fff;border:2px solid #1f7a34;color:#1f7a34}.locked{opacity:.45;pointer-events:none;filter:grayscale(.5)}button:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.5)}.msg{display:none;white-space:pre-wrap;background:#f7f7f2;padding:14px;border-radius:12px;margin-top:12px;font-size:14px}.note{color:#555;font-size:14px}</style></head>
-<body><div class="wrap"><p><a href="./">← 강한벌 홈으로</a></p><h1>수정벌 통수 계산기</h1><p class="sub">작물, 하우스 형태(단동·연동), 면적을 입력하면 필요한 수정벌 통수와 예상 금액을 계산합니다. <strong>표시 금액은 모두 배송비 포함입니다.</strong></p><div class="card">
+<body><div class="wrap"><p><a href="./">← 강한벌 홈으로</a></p><h1>수정벌 통수 계산기</h1><p class="sub">작물, 하우스 형태(단동·연동, 과수는 노지 포함), 면적을 입력하면 필요한 수정벌 통수와 예상 금액을 계산합니다. <strong>표시 금액은 모두 배송비 포함입니다.</strong></p><div class="card">
 <div class="priceBox"><strong>🐝 벌수에 따른 가격 차이 (배송비 포함)</strong><ul><li><strong>딸기 단동만:</strong> 80~100마리 · 통당 <strong>65,000원</strong></li><li><strong>딸기 연동·완숙토마토·방울토마토·블루베리·참외:</strong> 120마리 이상 · 통당 <strong>70,000원</strong></li><li><strong>과수:</strong> 150마리 기준 상담 필요 · 예상 금액은 통당 70,000원으로 먼저 계산</li><li>65,000원과 70,000원의 <strong>5,000원 차이는 벌수 차이</strong>입니다. 케이스는 +10,000원/통입니다.</li></ul></div>
 <label for="crop">작물</label><select id="crop"><option value="strawberry">딸기</option><option value="cherry">방울토마토</option><option value="ripe">완숙토마토</option><option value="blueberry">블루베리</option><option value="fruit">과수</option><option value="melon">참외</option></select>
-<div class="house" id="houseBox"><div class="houseTitle" id="houseTitle">하우스 형태 (모든 작물 선택)</div><label class="check"><input type="radio" name="house" value="single" checked><span id="singleLabel">단동</span></label><label class="check"><input type="radio" name="house" value="multi"><span id="multiLabel">연동</span></label><p class="houseNote" id="houseNote"></p></div>
+<div class="house" id="houseBox"><div class="houseTitle" id="houseTitle">하우스 형태 (모든 작물 선택)</div><label class="check"><input type="radio" name="house" value="single" checked><span id="singleLabel">단동</span></label><label class="check"><input type="radio" name="house" value="multi"><span id="multiLabel">연동</span></label><label class="check" id="outdoorRow" style="display:none"><input type="radio" name="house" value="outdoor"><span id="outdoorLabel">노지</span></label><p class="houseNote" id="houseNote"></p></div>
 <label for="area">하우스 면적 (평)</label><input id="area" type="number" inputmode="decimal" min="1" placeholder="예: 600">
 <label class="check"><input id="case" type="checkbox">케이스 포함 (+10,000원/통)</label>
 <button type="button" class="main" onclick="calc()">계산하기</button>
@@ -19,7 +19,7 @@
 <button class="btn copy" id="copyBtn" type="button" onclick="copyMsg()" disabled>상담 내용 복사하기</button>
 <div class="msg" id="msgBox"></div>
 <p class="note">문자 버튼을 누르면 계산 내용이 문자에 자동으로 들어갑니다. 카카오톡은 상담 내용을 복사한 뒤 채널 채팅에 붙여넣어 주세요.</p></div>
-<p>위 통수는 기본 기준입니다. 하우스 구조, 꽃의 양, 날씨에 따라 달라질 수 있어 정확한 수량은 상담 후 정하는 것이 좋습니다. 과수는 150마리 기준으로 상담이 필요하며, 예상 금액은 통당 70,000원(배송비 포함)으로 먼저 계산합니다.</p>
+<p>위 통수는 기본 기준입니다. 하우스 구조, 꽃의 양, 날씨에 따라 달라질 수 있어 정확한 수량은 상담 후 정하는 것이 좋습니다. 과수는 하우스 단동·하우스 연동·노지 모두 200평당 1통, 150마리 기준으로 상담이 필요하며, 예상 금액은 통당 70,000원(배송비 포함)으로 먼저 계산합니다.</p>
 <a class="btn call locked" id="callBtn" href="tel:01057026009" aria-disabled="true" tabindex="-1">전화 상담 010-5702-6009</a></div></div>
 <script>
 var lastMsg='';
@@ -27,7 +27,9 @@ var calculated=false;
 var cropNames={strawberry:'딸기',cherry:'방울토마토',ripe:'완숙토마토',blueberry:'블루베리',fruit:'과수',melon:'참외'};
 function houseVal(){return document.querySelector('input[name="house"]:checked').value;}
 function ruleFor(crop,house){
-  var houseName=house==='multi'?'연동':'단동';
+  var houseName;
+  if(crop==='fruit'){houseName=house==='outdoor'?'노지':(house==='multi'?'하우스 연동':'하우스 단동');}
+  else{houseName=house==='multi'?'연동':'단동';}
   var base={crop:crop,house:house,houseName:houseName,cropName:cropNames[crop],name:cropNames[crop]+' ('+houseName+')',consult:false};
   if(crop==='strawberry'&&house==='single'){base.per=200;base.price=65000;base.bees='80~100마리';return base;}
   if(crop==='strawberry'){base.per=250;base.price=70000;base.bees='120마리 이상';return base;}
@@ -40,13 +42,18 @@ function rule(){return ruleFor(document.getElementById('crop').value,houseVal())
 function labelText(r){return r.houseName+' ('+r.per+'평당 1통 · '+r.bees+(r.consult?' 상담':'')+' · 통당 '+r.price.toLocaleString()+'원, 배송비 포함)';}
 function updateHouseLabels(){
   var crop=document.getElementById('crop').value;
+  if(crop!=='fruit'&&houseVal()==='outdoor'){document.querySelector('input[name="house"][value="single"]').checked=true;}
   var s=ruleFor(crop,'single');
   var m=ruleFor(crop,'multi');
-  document.getElementById('houseTitle').textContent=cropNames[crop]+' 하우스 형태 (모든 작물 선택)';
+  document.getElementById('houseTitle').textContent=crop==='fruit'?'과수 재배 형태 (하우스 단동·하우스 연동·노지 중 선택)':(cropNames[crop]+' 하우스 형태 (모든 작물 선택)');
   document.getElementById('singleLabel').textContent=labelText(s);
   document.getElementById('multiLabel').textContent=labelText(m);
+  document.getElementById('outdoorRow').style.display=crop==='fruit'?'flex':'none';
+  document.getElementById('outdoorLabel').textContent=labelText(ruleFor(crop,'outdoor'));
   var diff=m.per-s.per;
-  document.getElementById('houseNote').textContent=diff>0?('연동은 중간에 걸리는 곳이 없어 비행거리가 늘어나, 단동 '+s.per+'평 → 연동 '+m.per+'평으로 '+diff+'평 더 수정 가능합니다.'):('연동은 중간에 걸리는 곳이 없어 비행거리가 늘어납니다. 이 작물은 단동·연동 모두 '+s.per+'평당 1통 기준입니다.');
+  if(crop==='fruit'){document.getElementById('houseNote').textContent='과수는 하우스 단동·하우스 연동·노지 모두 200평당 1통, 150마리 기준이라 상담이 필요합니다. 선택하신 형태가 상담 문구에 반영됩니다.';}
+  else if(diff>0){document.getElementById('houseNote').textContent='연동은 중간에 걸리는 곳이 없어 비행거리가 늘어나, 단동 '+s.per+'평 → 연동 '+m.per+'평으로 '+diff+'평 더 수정 가능합니다.';}
+  else{document.getElementById('houseNote').textContent='연동은 중간에 걸리는 곳이 없어 비행거리가 늘어납니다. 이 작물은 단동·연동 모두 '+s.per+'평당 1통 기준입니다.';}
 }
 function setConsultLocked(locked,guide){
   ['smsBtn','kakaoBtn','callBtn'].forEach(function(id){var el=document.getElementById(id);el.classList.toggle('locked',locked);el.setAttribute('aria-disabled',locked?'true':'false');el.tabIndex=locked?-1:0;});
@@ -82,11 +89,11 @@ function calc(){
   var detail=r.per+'평당 1통 기준 · 통당 '+r.price.toLocaleString()+'원 ('+r.bees+')'+(hasCase?' · 케이스 포함 (+10,000원/통)':'');
   var diffNote;
   if(r.crop==='strawberry'&&r.house==='single'){diffNote='딸기 단동만 80~100마리라 통당 65,000원입니다. 딸기 연동·타 작물(120마리 이상)은 통당 70,000원으로, 5,000원 차이는 벌수 차이입니다.';}
-  else if(r.consult){diffNote='과수는 150마리 기준으로 상담이 필요합니다. 예상 금액은 통당 70,000원으로 먼저 계산했습니다.';}
+  else if(r.consult){diffNote='과수는 '+r.houseName+' 기준, 150마리 기준으로 상담이 필요합니다. 예상 금액은 통당 70,000원으로 먼저 계산했습니다.';}
   else{diffNote='120마리 이상이라 통당 70,000원입니다. (딸기 단동 80~100마리만 65,000원 — 5,000원 차이는 벌수 차이입니다.)';}
   document.getElementById('result').innerHTML='필요한 수정벌 <strong>'+count+'통</strong><br>예상 금액 <strong>'+total.toLocaleString()+'원 (배송비 포함)</strong><br><small>'+r.name+' · '+detail+' · 배송비 포함<br>'+diffNote+'</small>';
-  var lines=['수정벌 상담 문의','작물: '+r.name,'면적: '+area+'평','필요한 통수: '+count+'통','기준: '+detail,'예상 금액: '+total.toLocaleString()+'원 (배송비 포함)'];
-  if(r.consult)lines.push('과수는 150마리 기준이라 상담이 필요합니다.');
+  var lines=['수정벌 상담 문의','작물: '+r.name,'재배 형태: '+r.houseName,'면적: '+area+'평','필요한 통수: '+count+'통','기준: '+detail,'예상 금액: '+total.toLocaleString()+'원 (배송비 포함)'];
+  if(r.consult)lines.push('과수는 '+r.houseName+', 150마리 기준이라 상담이 필요합니다.');
   lastMsg=lines.join(String.fromCharCode(10));
   document.getElementById('smsBtn').href='sms:01057026009?&body='+encodeURIComponent(lastMsg);
   var m=document.getElementById('msgBox');m.textContent=lastMsg;m.style.display='block';

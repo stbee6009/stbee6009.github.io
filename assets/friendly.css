@@ -99,3 +99,7 @@ footer strong,footer b{color:inherit}
 .hero .cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
 .hero .cta .btn{min-height:52px;display:inline-flex;align-items:center;justify-content:center}
 @media(max-width:640px){.hero .cta .btn{flex:1 1 44%}}
+/* v8 버튼 위계·카드 화살표 중복 제거 */
+.hero .cta .btn:first-child{flex:1 1 100%;font-size:19px}
+.hero .cta .btn:not(:first-child){flex:1 1 30%;min-height:46px;font-size:15px;padding:10px 8px}
+.news-card .open::after{content:none!important}

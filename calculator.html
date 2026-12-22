@@ -36,7 +36,7 @@ function ruleFor(crop,house){
   if(crop==='ripe'){base.per=house==='multi'?350:300;base.price=70000;base.bees='120마리 이상';return base;}
   if(crop==='cherry'||crop==='blueberry'){base.per=house==='multi'?250:200;base.price=70000;base.bees='120마리 이상';return base;}
   if(crop==='fruit'){base.per=house==='outdoor'?300:(house==='multi'?250:200);base.price=70000;base.bees='150마리 기준';base.consult=true;return base;}
-  base.per=200;base.price=70000;base.bees='120마리 이상';return base;
+  base.per=house==='multi'?250:200;base.price=70000;base.bees='120마리 이상';return base;
 }
 function rule(){return ruleFor(document.getElementById('crop').value,houseVal());}
 function labelText(r){return r.houseName+' ('+r.per+'평당 1통 · '+r.bees+(r.consult?' 상담':'')+' · 통당 '+r.price.toLocaleString()+'원, 배송비 포함)';}

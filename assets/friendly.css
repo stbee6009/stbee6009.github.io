@@ -183,7 +183,7 @@ input,select,textarea{background:#26241e!important;color:#fff8e7!important}
 }
 
 /* v13 연말연시 배송 공지 — 채널 소식 상단 배너형 카드 */
-.news-card.news-featured{display:grid!important;grid-template-columns:1fr!important;gap:14px!important;align-items:center}
+.news-card.news-featured{grid-column:1/-1!important;display:grid!important;grid-template-columns:1fr!important;gap:14px!important;align-items:center;height:auto!important}
 .news-card.news-featured img{display:block;width:100%;max-width:300px;height:auto;margin:0 auto;border-radius:14px;box-shadow:0 6px 18px rgba(90,64,10,.12)}
 .news-featured .news-body{min-width:0}
 .news-card.news-featured .news-body p{margin:0 0 10px;font-size:15px;line-height:1.65;color:#5d5140}

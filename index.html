@@ -1144,6 +1144,7 @@
   .news-card[data-kind="youtube"]{border-left-color:var(--hong)}
   .news-card[data-kind="blog"]{border-left-color:var(--cheong)}
   .news-card[data-kind="insta"]{border-left-color:var(--kkul)}
+  .news-card[data-kind="notice"]{border-left-color:var(--cheong)}
   .news-meta{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:.76rem;color:var(--ink-faint)}
   .badge{
     font-family:"Hahmlet",serif;font-size:.7rem;letter-spacing:.06em;
@@ -1152,6 +1153,7 @@
   .badge.youtube{background:var(--hong)}
   .badge.blog{background:var(--cheong)}
   .badge.insta{background:var(--kkul);color:#2A2622}
+  .badge.notice{background:var(--cheong)}
   .news-card h3{
     font-family:"Pretendard",sans-serif;font-weight:700;font-size:.98rem;line-height:1.5;
     margin:0 0 10px;color:var(--ink);
@@ -1159,6 +1161,11 @@
   .news-card .open{font-family:"Hahmlet",serif;font-size:.82rem;color:var(--cheong)}
   .news-card .open::after{content:" >"}
   .news-card.jump .open::after{content:" ↓"}
+  .news-card.news-featured{grid-column:1/-1;display:grid;grid-template-columns:1fr;gap:14px;align-items:center}
+  .news-card.news-featured img{display:block;width:100%;max-width:300px;height:auto;margin:0 auto;border-radius:3px;border:1px solid var(--line)}
+  .news-featured .news-body{min-width:0}
+  .news-featured .news-body p{margin:0 0 10px;font-size:.9rem;line-height:1.65;color:var(--ink-soft)}
+  @media (min-width:760px){.news-card.news-featured{grid-template-columns:240px 1fr;gap:22px;padding:18px 22px}.news-card.news-featured img{max-width:240px}}
   .news-empty{padding:24px;text-align:center;color:var(--ink-faint);border:1px dashed var(--line);border-radius:4px}
   /* guide */
   .guide{display:grid;grid-template-columns:1fr;gap:14px;margin:0;padding:0;list-style:none}
@@ -1630,6 +1637,28 @@
       </div>
 
       <div class="news-grid" id="newsGrid">
+        <a class="news-card news-featured" data-kind="notice" href="https://smartstore.naver.com/minja6009/notice/detail?id=5003215841" target="_blank" rel="noopener">
+          <img src="assets/shipping-notice-2026.png" alt="강한벌 연말연시 택배 발송 안내 — 이번 주 12월 23일(수)·다음 주 12월 30일(수)까지만 발송, 2027년 1월 4일(월) 정상 재개" width="1080" height="1350" loading="lazy">
+          <div class="news-body">
+            <div class="news-meta"><span class="badge notice">공지</span><span>12/23 연말연시 배송 안내</span></div>
+            <h3>연말연시 택배 발송 안내 — 12/23(수)·12/30(수)까지만 발송</h3>
+            <p>이번 주 마지막 발송은 <strong>12월 23일(수)</strong>, 다음 주 마지막 발송은 <strong>12월 30일(수)</strong>입니다. 12/24(목)~25(금) 크리스마스 연휴와 12/31(목)~1/1(금) 새해 연휴에는 발송하지 않으며, <strong>2027년 1월 4일(월)</strong>부터 정상 발송합니다.</p>
+            <span class="open">스마트스토어 공지 보기</span>
+          </div>
+        </a>
+
+        <a class="news-card" data-kind="youtube" href="https://youtube.com/shorts/YYAf_XFX2zQ">
+          <div class="news-meta"><span class="badge youtube">유튜브</span><span>12/23 쇼츠</span></div>
+          <h3>소리만 듣고 맞춰보세요! 웅웅… 이 벌통 속 정체는?</h3>
+          <span class="open">영상 보기</span>
+        </a>
+
+        <a class="news-card" data-kind="insta" href="https://www.instagram.com/reel/DhRfWvJDnAa/">
+          <div class="news-meta"><span class="badge insta">인스타그램</span><span>12/23 릴스</span></div>
+          <h3>벌 소리 블라인드 테스트 — 소리만 듣고 맞춰보세요!</h3>
+          <span class="open">릴스 보기</span>
+        </a>
+
         <a class="news-card" data-kind="youtube" href="https://youtube.com/shorts/PqdVz1_EdRA">
           <div class="news-meta"><span class="badge youtube">유튜브</span><span>12/22 쇼츠</span></div>
           <h3>잘못 고르면 수정 실패? 딸기용 vs 과수용 벌통 결정적 차이!</h3>
